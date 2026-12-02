@@ -294,12 +294,10 @@ body::before {
 .hero-identity .title-mask .period { display: inline; color: var(--acid); font-weight: inherit; }
 .hero-identity h1 { font-size: clamp(4.2rem, 11vw, 13rem); letter-spacing: -.09em; }
 .portrait-slot {
-  display: grid; align-content: end; flex: 0 1 102px; aspect-ratio: 4 / 5;
-  padding: 9px; border: 1px solid var(--line);
-  background: linear-gradient(158deg, #b384ac32, #21192466 70%);
-  color: var(--muted);
+  display: block; flex: 0 1 102px; width: 102px; height: auto; min-width: 0;
+  aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%;
+  border: 1px solid var(--line);
 }
-.portrait-slot .mono { font-size: .63rem; line-height: 1.45; }
 .home-about, .home-contact {
   border-top: 1px solid var(--line);
   display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
