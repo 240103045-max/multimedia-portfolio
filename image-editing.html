@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#17142b">
   <title>Image Editing — Ayala</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/main.css?v=2">
+  <link rel="stylesheet" href="css/main.css?v=13">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/media.js"></script>
+  <script type="module" src="js/beyond-clouds.js"></script>
 </head>
 <body id="top" class="chapter chapter--image-editing">
   <a class="skip" href="#content">Skip to content</a>
@@ -35,10 +36,29 @@
       <p class="chapter-lede">A space for still images, from photographic edits to digital compositions.</p>
     </header>
     <section class="media-grid" aria-label="Image projects">
-      <article class="media-slot" data-kind="image" id="image-01">
-        <h2>Image 01</h2>
-        <div class="slot-controls"><label>Before<input type="file" accept="image/*" data-side="before"></label><label>After<input type="file" accept="image/*" data-side="after"></label><button type="button" data-open disabled>Full-screen view ↗</button></div>
-        <p class="slot-status" role="status"></p>
+      <article class="cloud-project feature-3d" id="image-01" aria-labelledby="cloud-title">
+        <div class="cloud-copy">
+          <p class="mono">Landscape Photography &amp; Color Grading</p>
+          <h2 id="cloud-title">Beyond the Clouds</h2>
+          <p>An atmospheric landscape photo edit focused on enhancing the depth of the mountains, emphasizing cloud textures and creating a cinematic mood through cool blue tones and stronger contrast.</p>
+          <dl class="tool-index">
+            <div><dt>Artist</dt><dd>Ayala</dd></div>
+            <div><dt>Software</dt><dd>Adobe Lightroom</dd></div>
+            <div><dt>Techniques</dt><dd>Cool-tone color grading, contrast adjustment and cloud texture emphasis</dd></div>
+          </dl>
+        </div>
+        <figure class="cloud-figure">
+          <div class="cloud-frame">
+            <img class="cloud-preview" src="assets/images/beyond-the-clouds/after.jpg" alt="Edited mountain landscape under layered blue clouds" width="1206" height="1665">
+            <canvas class="cloud-canvas" width="1201" height="1608" hidden aria-hidden="true"></canvas>
+          </div>
+          <figcaption class="cloud-controls">
+            <button type="button" data-compare aria-pressed="false">Compare Before / After</button>
+            <button type="button" data-full>Full-screen view ↗</button>
+          </figcaption>
+          <label class="cloud-slider" hidden>Before <input type="range" min="0" max="100" value="50" aria-label="Before and after split"> After</label>
+          <p role="status" class="cloud-status"></p>
+        </figure>
       </article>
       <article class="media-slot" data-kind="image" id="image-02">
         <h2>Image 02</h2>
