@@ -49,5 +49,5 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     }
   }, { threshold: .12 });
-  document.querySelectorAll('.discipline, .media-slot, .video-project, .feature-3d, .home-about, .home-contact').forEach(node => observer.observe(node));
+  document.querySelectorAll('.discipline, .media-slot, .video-project, .feature-3d, .about-heading, .about-portrait, .about-body, .home-contact').forEach(node => observer.observe(node));
 }
