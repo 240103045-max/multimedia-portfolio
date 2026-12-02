@@ -11,7 +11,7 @@ let firstVisit = true;
 
 async function applyMotionPreference() {
   motion?.abort();
-  if (!stage || reduced.matches) {
+  if (!stage) {
     firstVisit = false;
     return;
   }
@@ -19,14 +19,14 @@ async function applyMotionPreference() {
   const controller = new AbortController();
   motion = controller;
   const { signal } = controller;
-  mountAnimations(signal, firstVisit);
+  if (!reduced.matches) mountAnimations(signal, firstVisit);
   firstVisit = false;
-  mountTraces(stage, signal);
+  if (!reduced.matches) mountTraces(stage, signal);
   try {
-    const { mountScene } = await import('./scene3d.js');
-    if (!signal.aborted) mountScene(stage, signal);
+    const { mountScene } = await import('./scene3d.js?v=6');
+    if (!signal.aborted) await mountScene(stage, signal, reduced.matches);
   } catch {
-    // The static sculpture remains available when WebGL cannot initialize.
+    if (!signal.aborted) stage.querySelector('#scene-state').textContent = 'MODEL UNAVAILABLE';
   }
 }
 
@@ -37,3 +37,17 @@ window.addEventListener('pageshow', (event) => {
 });
 
 applyMotionPreference();
+
+if (!reduced.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.animate(
+        [{ opacity: .65, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 550, easing: 'cubic-bezier(.22,.61,.36,1)' },
+      );
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: .12 });
+  document.querySelectorAll('.discipline, .media-slot, .video-project, .feature-3d').forEach(node => observer.observe(node));
+}

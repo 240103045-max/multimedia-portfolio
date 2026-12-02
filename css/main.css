@@ -217,3 +217,73 @@ figcaption { display: flex; justify-content: space-between; gap: 12px; color: va
 .film-heading .mono { color: var(--chapter-accent); }
 .film-heading h2 { font-size: clamp(1.8rem, 4vw, 4rem); letter-spacing: -.065em; }
 .film-credit { margin-left: auto; color: var(--muted); font-size: .88rem; }
+
+:root {
+  --paper: #101017;
+  --ink: #f9f2e9;
+  --muted: #c8c0cb;
+  --acid: #ffcca8;
+  --line: #f2dff43b;
+}
+body::before {
+  background:
+    radial-gradient(ellipse at 88% 14%, #693b5b74, transparent 48%),
+    radial-gradient(ellipse at 10% 40%, #353b755f, transparent 52%),
+    radial-gradient(ellipse at 85% 100%, #74493651, transparent 48%),
+    linear-gradient(140deg, #101019, #171321 55%, #120f18);
+  background-size: 135% 135%, 138% 145%, 125% 130%, 100% 100%;
+}
+.masthead { min-height: 72px; }
+.hero { padding-block: clamp(30px, 5vw, 86px); align-items: center; }
+.hero h1 { font-size: clamp(3.4rem, 8.1vw, 11rem); letter-spacing: -.084em; }
+.title-mask:first-child span { color: #ddb5c9; font-weight: 400; }
+.stage {
+  touch-action: pan-y; cursor: grab;
+  background: radial-gradient(ellipse at 47% 28%, #665574 0%, #332842 46%, #17151f 90%);
+  box-shadow: inset 0 0 65px #0a0814a6;
+}
+.stage:active, .model-stage canvas:active { cursor: grabbing; }
+.work-heading { justify-content: flex-start; align-items: flex-start; flex-direction: column; }
+.work h2 { letter-spacing: -.073em; }
+.discipline { transition: background .24s ease, padding-inline .24s ease; }
+.discipline:hover, .discipline:focus-visible { padding-inline: clamp(12px, 3vw, 42px); }
+.chapter-intro { border-bottom: 1px solid var(--line); margin-bottom: clamp(24px, 5vw, 70px); }
+.chapter-intro h1 { font-weight: 600; }
+.chapter--image-editing { --chapter-accent: #f2bed7; }
+.media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); margin-block: 28px; }
+.media-slot {
+  padding: clamp(18px, 4vw, 42px);
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, #ffffff0b, #0b091541);
+  min-width: 0;
+}
+.media-slot h2 { margin: 0 0 20px; font-size: clamp(1.5rem, 3.2vw, 3rem); letter-spacing: -.055em; }
+.slot-controls { display: grid; gap: 12px; }
+.slot-controls label { display: grid; gap: 5px; color: var(--muted); }
+.slot-controls input { max-width: 100%; font: inherit; }
+.slot-controls button, .image-view button, .model-controls button, ::file-selector-button {
+  border: 1px solid var(--line); border-radius: 50px; padding: 9px 14px; background: var(--paper); color: var(--ink); cursor: pointer;
+}
+.slot-controls button:hover:enabled, .model-controls button:hover { border-color: var(--chapter-accent); }
+.slot-controls button:disabled { opacity: .55; cursor: default; }
+.slot-controls audio, .slot-controls video, .wave { width: 100%; }
+.slot-status { color: var(--muted); overflow-wrap: anywhere; }
+.slot-status:not(:empty) { margin-top: 12px; }
+.wave { background: #0f0d1c; border: 1px solid var(--line); }
+.model-stage { background: radial-gradient(ellipse at 50% 33%, #514158, #15131e 72%); }
+.model-stage canvas { display: block; touch-action: none; cursor: grab; }
+.model-controls { padding: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.image-view {
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  position: fixed; margin: 0; padding: clamp(12px, 3vw, 32px);
+  border: 0; background: #111019; color: var(--ink);
+}
+.image-view[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; }
+.image-view form { justify-self: end; }
+.image-view figure { display: grid; min-height: 0; }
+.image-view img { width: 100%; height: 100%; min-height: 0; object-fit: contain; grid-area: 1 / 1; }
+.comparison-after { clip-path: inset(0 0 0 var(--split, 50%)); }
+.image-view label { display: grid; grid-template-columns: auto minmax(0, 30rem); align-items: center; justify-content: center; gap: 12px; }
+.image-preview { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #0f0d16; }
+.slot-controls, .slot-controls label, .film-collection { grid-template-columns: minmax(0, 1fr); }
+.wave { display: block; min-width: 0; height: auto; }

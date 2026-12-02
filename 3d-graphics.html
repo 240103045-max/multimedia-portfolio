@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#17142b">
   <title>3D Graphics — Ayala</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/main.css?v=2">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=3"></script>
+  <script type="module" src="js/media.js?v=3"></script>
 </head>
 <body id="top" class="chapter chapter--3d-graphics">
   <a class="skip" href="#content">Skip to content</a>
@@ -33,10 +34,34 @@
       <h1>3D Graphics<span>.</span></h1>
       <p class="chapter-lede">A space for objects, materials and interactive studies in three dimensions.</p>
     </header>
-    <article class="feature-3d">
-      <div><p class="mono">PROCEDURAL SCULPTURE</p><h2>The Fold</h2><p>A ribbon of chrome folds back on itself. Its surface reflects a virtual studio as the form turns.</p><a href="index.html#stage">Explore the interactive study ↗</a></div>
-      <img src="assets/fold.png" alt="A folded chrome ribbon with polished reflections" width="900" height="878">
-    </article>
+    <section class="media-grid" aria-label="Model projects">
+      <article class="media-slot" data-kind="model" data-model="assets/models/headphones.obj?v=3" id="model-01">
+        <h2>Headphones</h2>
+        <p>In Class 2 · Modelled in Maya by Ayala</p>
+        <div class="model-stage" hidden></div>
+        <p class="slot-status" role="status"></p>
+      </article>
+      <article class="media-slot" data-kind="model" id="model-02">
+        <h2>Model 02</h2>
+        <div class="slot-controls"><label>Choose OBJ<input type="file" accept=".obj"></label><div class="model-stage" hidden></div></div>
+        <p class="slot-status" role="status"></p>
+      </article>
+      <article class="media-slot" data-kind="model" id="model-03">
+        <h2>Model 03</h2>
+        <div class="slot-controls"><label>Choose OBJ<input type="file" accept=".obj"></label><div class="model-stage" hidden></div></div>
+        <p class="slot-status" role="status"></p>
+      </article>
+      <article class="media-slot" data-kind="model" id="model-04">
+        <h2>Model 04</h2>
+        <div class="slot-controls"><label>Choose OBJ<input type="file" accept=".obj"></label><div class="model-stage" hidden></div></div>
+        <p class="slot-status" role="status"></p>
+      </article>
+      <article class="media-slot" data-kind="model" id="model-05">
+        <h2>Model 05</h2>
+        <div class="slot-controls"><label>Choose OBJ<input type="file" accept=".obj"></label><div class="model-stage" hidden></div></div>
+        <p class="slot-status" role="status"></p>
+      </article>
+    </section>
     <nav class="chapter-nav" aria-label="Explore other work"><a href="audio-editing.html">← Audio Editing</a> <a href="index.html#work">All work ↗</a></nav>
   </main>
   <footer class="footer wrap mono"><span>AYALA / MMS102</span><a href="#top">BACK TO TOP ↑</a></footer>

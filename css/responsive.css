@@ -29,3 +29,8 @@
   .feature-3d img { max-height: 360px; }
   .discipline { min-height: 94px; }
 }
+
+@media (max-width: 740px) {
+  .hero h1 { font-size: clamp(3rem, 15.5vw, 7rem); }
+  .media-grid { grid-template-columns: minmax(0, 1fr); }
+}

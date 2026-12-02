@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#17142b">
   <title>Image Editing — Ayala</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/main.css?v=2">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/media.js"></script>
 </head>
 <body id="top" class="chapter chapter--image-editing">
   <a class="skip" href="#content">Skip to content</a>
@@ -33,7 +34,33 @@
       <h1>Image Editing<span>.</span></h1>
       <p class="chapter-lede">A space for still images, from photographic edits to digital compositions.</p>
     </header>
-    <p class="collection-note">Projects will be added here as the portfolio develops.</p>
+    <section class="media-grid" aria-label="Image projects">
+      <article class="media-slot" data-kind="image" id="image-01">
+        <h2>Image 01</h2>
+        <div class="slot-controls"><label>Before<input type="file" accept="image/*" data-side="before"></label><label>After<input type="file" accept="image/*" data-side="after"></label><button type="button" data-open disabled>Full-screen view ↗</button></div>
+        <p class="slot-status" role="status"></p>
+      </article>
+      <article class="media-slot" data-kind="image" id="image-02">
+        <h2>Image 02</h2>
+        <div class="slot-controls"><label>Before<input type="file" accept="image/*" data-side="before"></label><label>After<input type="file" accept="image/*" data-side="after"></label><button type="button" data-open disabled>Full-screen view ↗</button></div>
+        <p class="slot-status" role="status"></p>
+      </article>
+      <article class="media-slot" data-kind="image" id="image-03">
+        <h2>Image 03</h2>
+        <div class="slot-controls"><label>Before<input type="file" accept="image/*" data-side="before"></label><label>After<input type="file" accept="image/*" data-side="after"></label><button type="button" data-open disabled>Full-screen view ↗</button></div>
+        <p class="slot-status" role="status"></p>
+      </article>
+      <article class="media-slot" data-kind="image" id="image-04">
+        <h2>Image 04</h2>
+        <div class="slot-controls"><label>Before<input type="file" accept="image/*" data-side="before"></label><label>After<input type="file" accept="image/*" data-side="after"></label><button type="button" data-open disabled>Full-screen view ↗</button></div>
+        <p class="slot-status" role="status"></p>
+      </article>
+      <article class="media-slot" data-kind="image" id="image-05">
+        <h2>Image 05</h2>
+        <div class="slot-controls"><label>Before<input type="file" accept="image/*" data-side="before"></label><label>After<input type="file" accept="image/*" data-side="after"></label><button type="button" data-open disabled>Full-screen view ↗</button></div>
+        <p class="slot-status" role="status"></p>
+      </article>
+    </section>
     <nav class="chapter-nav" aria-label="Explore other work"><a href="index.html#work">All work ↗</a> <a href="video-editing.html">Video Editing →</a></nav>
   </main>
   <footer class="footer wrap mono"><span>AYALA / MMS102</span><a href="#top">BACK TO TOP ↑</a></footer>
