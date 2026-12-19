@@ -1,6 +1,7 @@
 import * as THREE from '../assets/vendor/three.module.min.js';
 
 const colors = {
+  stone: 0x97877b, slate: 0x655e68,
   brass: 0xc08843, gold: 0xffbf50, bronze: 0x955030, dark: 0x242433,
   oak: 0x71331d, cedar: 0xab5328, ruby: 0x931932, teal: 0x116064,
   cream: 0xffdeaa, linen: 0xe4c89b, felt: 0xfff0d2, silk: 0xffefce,

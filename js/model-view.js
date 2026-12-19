@@ -1,4 +1,4 @@
-import { finishModel } from './finishes.js';
+import { finishModel } from './finishes.js?v=2';
 import * as THREE from '../assets/vendor/three.module.min.js';
 import { OBJLoader } from '../assets/vendor/OBJLoader.js';
 import { createStudio } from './scene3d.js?v=7';
@@ -27,8 +27,9 @@ export function mountModel(stage, source, signal) {
   key.position.set(-2, 4, 5);
   scene.add(key);
   const camera = new THREE.PerspectiveCamera(42, 1, .1, 30);
-  camera.position.z = stage.closest('[data-model$="chest.obj"]') ? 5.8 : 5;
-  pivot.rotation.set(.25, -.55, 0);
+  const chest = !!object.getObjectByName('slate');
+  camera.position.z = chest ? 4.4 : 5;
+  pivot.rotation.set(.25, chest ? .32 : -.55, 0);
 
   const controls = document.createElement('div');
   controls.className = 'model-controls';
