@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css?v=20">
   <script type="module" src="js/main.js?v=20"></script>
-  <script type="module" src="js/beyond-clouds.js"></script>
+  <link rel="stylesheet" href="css/photography.css">
+  <script type="module" src="js/beyond-clouds.js?v=2"></script>
 </head>
 <body id="top" class="chapter chapter--image-editing">
   <a class="skip" href="#content">Skip to content</a>
@@ -28,48 +29,141 @@
     </details>
   </header>
   <main id="content" class="wrap">
-    <section class="cover" data-slider aria-label="Photography" tabindex="0">
-  <div class="panorama"></div>
-  <div class="identity">
-    <p class="mono">01 &nbsp; / &nbsp; Photography</p>
-    <h1>Image <em>Editing</em><span>.</span></h1>
-    <a href="#image-01">Compare edits <span>↓</span></a>
-  </div>
-  <div class="caption">
-    <button data-open aria-label="Open full photograph"><small class="mono" aria-live="polite"></small>Beyond the Clouds ↗</button>
-    <div class="arrows"><button aria-label="Previous photo">←</button><button aria-label="Next photo">→</button></div>
-  </div>
-</section>
-<dialog class="lightbox" aria-label="Full photograph"><form method="dialog"><button>Close ×</button></form><img alt=""></dialog>
-    <div class="prints strip">
-    <button data-photo="assets/images/beyond-the-clouds/after.jpg"><img src="assets/images/beyond-the-clouds/after.jpg" alt="Edited mountain landscape under clouds"><span>Edited</span></button>
-    <button data-photo="assets/images/beyond-the-clouds/before.jpg"><img src="assets/images/beyond-the-clouds/before.jpg" alt="Original mountain landscape under clouds"><span>Original</span></button></div>
-    <section class="media-grid" aria-label="Image projects">
-      <article class="cloud-project feature-3d" id="image-01" aria-labelledby="cloud-title">
-        <div class="cloud-copy">
-          <p class="mono">Landscape Photography &amp; Color Grading</p>
-          <h2 id="cloud-title">Beyond the Clouds</h2>
-          <p>An atmospheric landscape photo edit focused on enhancing the depth of the mountains, emphasizing cloud textures and creating a cinematic mood through cool blue tones and stronger contrast.</p>
-          <dl class="tool-index">
-            <div><dt>Artist</dt><dd>Ayala</dd></div>
-            <div><dt>Software</dt><dd>Adobe Lightroom</dd></div>
-            <div><dt>Techniques</dt><dd>Cool-tone color grading, contrast adjustment and cloud texture emphasis</dd></div>
-          </dl>
+    <section class="folio" aria-label="Featured photographs">
+      <div class="folio-index">
+        <p class="mono">Ayala &nbsp; / &nbsp; Photography</p>
+        <h1>Image<br><em>Editing</em><span>.</span></h1>
+        <div class="plates" aria-label="Choose a photograph"></div>
+        <div class="arrows"><button aria-label="Previous photograph">←</button><button aria-label="Next photograph">→</button><small aria-live="polite"></small></div>
+      </div>
+      <figure class="lead">
+        <button aria-label="Open featured photograph"></button>
+        <figcaption><a href="#autumn-silence"></a><span class="mono">After</span></figcaption>
+      </figure>
+    </section>
+    <section class="series" aria-label="Photography projects">
+      <article id="autumn-silence" class="study" aria-labelledby="title-1">
+        <div class="notes">
+          <p class="mono">01 &nbsp; / &nbsp; Cinematic Color Grading</p>
+          <h2 id="title-1">Autumn Silence</h2>
+          <p aria-label="Concept">A cinematic transformation of an ordinary autumn scene through warm highlights, cooler shadows, enhanced contrast and selective color emphasis on red foliage.</p>
+          <details>
+            <summary>Editing notes</summary>
+            <dl>
+              <dt>Editing techniques</dt><dd>Split toning, contrast adjustment and selective color.</dd>
+              <dt>Work performed</dt><dd>I warmed the roof and pavement, cooled the shadows between the trees and brought out the red leaves against the muted branches.</dd>
+              <dt>Software</dt><dd>Adobe Photoshop &amp; Lightroom</dd>
+            </dl>
+          </details>
+          <p class="byline">Author &nbsp; / &nbsp; Ayala</p>
         </div>
-        <figure class="cloud-figure">
-          <div class="cloud-frame">
-            <img class="cloud-preview" src="assets/images/beyond-the-clouds/after.jpg" alt="Edited mountain landscape under layered blue clouds" width="1206" height="1665">
-            <canvas class="cloud-canvas" width="1201" height="1608" hidden aria-hidden="true"></canvas>
+        <figure class="proof" style="--ratio:0.757712" data-before="assets/images/autumn-silence-before.webp">
+          <div class="frame">
+            <img src="assets/images/autumn-silence-after.webp" width="1179" height="1556" alt="Red autumn foliage above a small wooden building" loading="lazy">
+            <canvas width="1179" height="1556" hidden aria-hidden="true"></canvas>
+            <input hidden type="range" min="0" max="100" value="50" aria-label="Autumn Silence before and after split">
           </div>
-          <figcaption class="cloud-controls">
-            <button type="button" data-compare aria-pressed="false">Compare Before / After</button>
-            <button type="button" data-full>Full-screen view ↗</button>
+          <figcaption>
+            <button data-mode="before">Before</button>
+            <button data-mode="compare">Compare</button>
+            <button data-mode="after" aria-pressed="true">After</button>
+            <button data-full aria-label="Full screen — Autumn Silence">Full screen ↗</button>
           </figcaption>
-          <label class="cloud-slider" hidden>Before <input type="range" min="0" max="100" value="50" aria-label="Before and after split"> After</label>
-          <p role="status" class="cloud-status"></p>
+          <p role="status"></p>
+        </figure>
+      </article>
+      <article id="after-the-storm" class="study" aria-labelledby="title-2">
+        <div class="notes">
+          <p class="mono">02 &nbsp; / &nbsp; Landscape Color Grading</p>
+          <h2 id="title-2">After the Storm</h2>
+          <p aria-label="Concept">A dramatic mountain landscape enhanced through stronger contrast, deeper blue tones, warm highlights and increased rainbow visibility.</p>
+          <details>
+            <summary>Editing notes</summary>
+            <dl>
+              <dt>Editing techniques</dt><dd>Tonal contrast, blue saturation and highlight warming.</dd>
+              <dt>Work performed</dt><dd>I deepened the storm clouds around the rainbow and warmed the sunlit peaks to separate them from the darker foothills.</dd>
+              <dt>Software</dt><dd>Adobe Photoshop &amp; Lightroom</dd>
+            </dl>
+          </details>
+          <p class="byline">Author &nbsp; / &nbsp; Ayala</p>
+        </div>
+        <figure class="proof" style="--ratio:1.786364" data-before="assets/images/after-the-storm-before.webp">
+          <div class="frame">
+            <img src="assets/images/after-the-storm-after.webp" width="1179" height="660" alt="Rainbow over mountain peaks and yellow roadside signs" loading="lazy">
+            <canvas width="1179" height="660" hidden aria-hidden="true"></canvas>
+            <input hidden type="range" min="0" max="100" value="50" aria-label="After the Storm before and after split">
+          </div>
+          <figcaption>
+            <button data-mode="before">Before</button>
+            <button data-mode="compare">Compare</button>
+            <button data-mode="after" aria-pressed="true">After</button>
+            <button data-full aria-label="Full screen — After the Storm">Full screen ↗</button>
+          </figcaption>
+          <p role="status"></p>
+        </figure>
+      </article>
+      <article id="somewhere-in-the-mountains" class="study" aria-labelledby="title-3">
+        <div class="notes">
+          <p class="mono">03 &nbsp; / &nbsp; Vintage Film Aesthetic</p>
+          <h2 id="title-3">Somewhere in the Mountains</h2>
+          <p aria-label="Concept">A mountain landscape transformed into a nostalgic film-inspired photograph with rich green tones, soft atmospheric lighting and visible film grain.</p>
+          <details>
+            <summary>Editing notes</summary>
+            <dl>
+              <dt>Editing techniques</dt><dd>Green color grading, softened highlights and film grain.</dd>
+              <dt>Work performed</dt><dd>I enriched the meadow greens, softened the light over the distant ridge and added grain across the frame.</dd>
+              <dt>Software</dt><dd>Adobe Photoshop &amp; Lightroom</dd>
+            </dl>
+          </details>
+          <p class="byline">Author &nbsp; / &nbsp; Ayala</p>
+        </div>
+        <figure class="proof" style="--ratio:1.529271" data-before="assets/images/somewhere-in-the-mountains-before.webp">
+          <div class="frame">
+            <img src="assets/images/somewhere-in-the-mountains-after.webp" width="2560" height="1674" alt="White yurt in a green valley surrounded by forest" loading="lazy">
+            <canvas width="2560" height="1674" hidden aria-hidden="true"></canvas>
+            <input hidden type="range" min="0" max="100" value="50" aria-label="Somewhere in the Mountains before and after split">
+          </div>
+          <figcaption>
+            <button data-mode="before">Before</button>
+            <button data-mode="compare">Compare</button>
+            <button data-mode="after" aria-pressed="true">After</button>
+            <button data-full aria-label="Full screen — Somewhere in the Mountains">Full screen ↗</button>
+          </figcaption>
+          <p role="status"></p>
+        </figure>
+      </article>
+      <article id="image-01" class="study" aria-labelledby="title-4">
+        <div class="notes">
+          <p class="mono">04 &nbsp; / &nbsp; Landscape Photography &amp; Color Grading</p>
+          <h2 id="title-4">Beyond the Clouds</h2>
+          <p aria-label="Concept">An atmospheric landscape photo edit focused on enhancing the depth of the mountains, emphasizing cloud textures and creating a cinematic mood through cool blue tones and stronger contrast.</p>
+          <details>
+            <summary>Editing notes</summary>
+            <dl>
+              <dt>Editing techniques</dt><dd>Cool-tone color grading, contrast adjustment and cloud texture emphasis.</dd>
+              <dt>Work performed</dt><dd>I strengthened the contrast between the mountain ridges and brought out the texture of the low clouds.</dd>
+              <dt>Software</dt><dd>Adobe Lightroom</dd>
+            </dl>
+          </details>
+          <p class="byline">Author &nbsp; / &nbsp; Ayala</p>
+        </div>
+        <figure class="proof" style="--ratio:0.746891" data-before="assets/images/beyond-the-clouds/before.jpg">
+          <div class="frame">
+            <img src="assets/images/beyond-the-clouds/after.jpg" width="1201" height="1608" alt="Layered mountain ridges beneath blue clouds" loading="lazy">
+            <canvas width="1201" height="1608" hidden aria-hidden="true"></canvas>
+            <input hidden type="range" min="0" max="100" value="50" aria-label="Beyond the Clouds before and after split">
+          </div>
+          <figcaption>
+            <button data-mode="before">Before</button>
+            <button data-mode="compare">Compare</button>
+            <button data-mode="after" aria-pressed="true">After</button>
+            <button data-full aria-label="Full screen — Beyond the Clouds">Full screen ↗</button>
+          </figcaption>
+          <p role="status"></p>
         </figure>
       </article>
     </section>
+    <dialog class="viewer"><form method="dialog"><button autofocus>Close ×</button></form></dialog>
     <nav class="chapter-nav" aria-label="Explore other work"><a href="index.html#work">All work ↗</a> <a href="video-editing.html">Video Editing →</a></nav>
   </main>
   <footer class="footer wrap mono"><span>AYALA / MMS102</span><a href="#top">BACK TO TOP ↑</a></footer>

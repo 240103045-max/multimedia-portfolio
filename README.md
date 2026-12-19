@@ -6,7 +6,7 @@ MMS102 Final Project — Interactive Multimedia Portfolio Website
 
 Run `python3 serve.py` from the project directory and open http://127.0.0.1:8000/. The local server supports byte-range requests for video playback.
 
-The home page and Image Editing share a photo viewer with thumbnails, swipe gestures, arrow keys and a full-window dialog. The first pair shows the Lightroom edit and original of Beyond the Clouds. Canvas 2D draws the before/after comparison. The home gallery filters photography, four films and the Maya headphone model. Audio Editing currently shows a decorative waveform pending audio submissions.
+Image Editing features four photo projects by Ayala. Select a cover with the thumbnails, swipe or use arrow keys. Drag the Canvas 2D divider or use the keyboard to compare the original and edit. Open Full screen and press Escape to return. Photography uses CSS fades on entry and honors reduced motion. The home gallery filters photography, four films and the Maya headphone model. Audio Editing currently shows a decorative waveform pending audio submissions.
 
 CSS animates photo crossfades, thumbnail zooms and menu transitions. Same-origin page transitions use the View Transitions API where available. Reduced-motion preferences disable these effects.
 
