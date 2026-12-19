@@ -10,13 +10,40 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script type="module" src="js/main.js"></script>
-  <script type="module" src="js/media.js"></script>
-  <script type="module" src="js/beyond-clouds.js?v=4"></script>
+  <script type="module" src="js/beyond-clouds.js?v=5"></script>
   <style>
     .cloud-figure[data-before] .cloud-frame { aspect-ratio: var(--photo-ratio); }
     .cloud-figure[data-before] .cloud-preview { inset: 0; width: 100%; height: 100%; object-fit: contain; }
     .cloud-dialog .cloud-figure[data-before] { width: min(100%, calc((100dvh - 190px) * var(--photo-ratio))); }
     .cloud-project:has([data-before]) h2 { overflow-wrap: anywhere; }
+    .chapter-intro { display: grid; grid-template-columns: 4fr 5fr; align-items: center; gap: 4vw; padding-block: 3vw; }
+    .chapter-intro h1 { font-size: clamp(3rem, 8vw, 8rem); }
+    .chapter-back { margin-bottom: 3vw; }
+    .gallery-label { color: var(--chapter-accent); margin-bottom: 14px; }
+    .thumbs { display: flex; gap: 10px; margin-top: 32px; }
+    .thumbs button, .gallery button { padding: 0; background: none; border: 0; color: inherit; cursor: pointer; }
+    .thumbs button { width: 21%; max-width: 90px; aspect-ratio: 1; opacity: .72; }
+    .thumbs button[aria-pressed=true], .thumbs button:hover { opacity: 1; outline: 2px solid var(--chapter-accent); outline-offset: 3px; }
+    .thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .gallery { min-width: 0; }
+    .gallery .enlarge { display: block; width: 100%; height: 60svh; cursor: zoom-in; touch-action: pan-y pinch-zoom; }
+    .enlarge img { width: auto; height: auto; max-width: 100%; max-height: 100%; display: block; margin: auto; }
+    .enlarge img[src*="beyond-the-clouds"] { clip-path: inset(1.25% 0 2.25%); }
+    .gallery figcaption { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+    .gallery a { margin-right: auto; font-size: clamp(1rem, 1.6vw, 1.45rem); line-height: 1.15; }
+    .gallery small { display: block; color: var(--chapter-accent); margin-bottom: 6px; }
+    .gallery figcaption button { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 1px solid var(--line); font-size: 22px; }
+    .gallery figcaption button:hover { border-color: var(--chapter-accent); }
+    dialog .gallery .enlarge { height: calc(100dvh - 170px); cursor: zoom-out; }
+    dialog .gallery figcaption { max-width: 900px; margin-inline: auto; }
+    @media (max-width: 740px) {
+      .chapter-intro { grid-template-columns: 100%; padding-block: 26px; gap: 22px; }
+      .chapter-intro h1 { font-size: 12vw; }
+      .chapter-back { margin-bottom: 18px; }
+      .thumbs { margin-top: 20px; }
+      .thumbs button { max-width: 64px; }
+      .gallery .enlarge { height: min(48svh, 110vw); }
+    }
   </style>
 </head>
 <body id="top" class="chapter chapter--image-editing">
@@ -36,10 +63,21 @@
   </header>
   <main id="content" class="wrap">
     <header class="chapter-intro">
-      <a class="chapter-back mono" href="index.html#work">← ALL WORK</a>
-      <p class="mono">01 / STILL IMAGE</p>
-      <h1>Image Editing<span>.</span></h1>
-      <p class="chapter-lede">A space for still images, from photographic edits to digital compositions.</p>
+      <div>
+        <a class="chapter-back mono" href="index.html#work">← ALL WORK</a>
+        <p class="gallery-label mono">01 / STILL IMAGE</p>
+        <h1>Image Editing<span>.</span></h1>
+        <div class="thumbs" role="group" aria-label="Choose a photograph"></div>
+      </div>
+      <figure class="gallery" aria-label="Photo gallery">
+        <button class="enlarge" aria-label="Open full-window photograph"></button>
+        <figcaption>
+          <a href="#image-01" aria-live="polite"><small class="mono"></small><span></span> ↓</a>
+          <button aria-label="Previous photograph">←</button>
+          <button aria-label="Next photograph">→</button>
+        </figcaption>
+      </figure>
+      <dialog class="cloud-dialog" aria-label="Photo gallery"><form method="dialog"><button autofocus>Close ×</button></form></dialog>
     </header>
     <section class="media-grid" aria-label="Image projects">
       <article class="cloud-project feature-3d" id="image-01" aria-labelledby="cloud-title">
@@ -140,11 +178,6 @@
           <label class="cloud-slider" hidden>Before <input type="range" min="0" max="100" value="50" aria-label="Somewhere in the Mountains before and after split"> After</label>
           <p role="status" class="cloud-status"></p>
         </figure>
-      </article>
-      <article class="media-slot" data-kind="image" id="image-05">
-        <h2>Image 05</h2>
-        <div class="slot-controls"><label>Before<input type="file" accept="image/*" data-side="before"></label><label>After<input type="file" accept="image/*" data-side="after"></label><button type="button" data-open disabled>Full-screen view ↗</button></div>
-        <p class="slot-status" role="status"></p>
       </article>
     </section>
     <nav class="chapter-nav" aria-label="Explore other work"><a href="index.html#work">All work ↗</a> <a href="video-editing.html">Video Editing →</a></nav>

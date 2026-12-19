@@ -79,3 +79,69 @@ document.querySelectorAll('.cloud-project').forEach(project => {
     full.focus();
   });
 });
+
+const intro = document.querySelector('.chapter-intro');
+const gallery = intro.querySelector('.gallery');
+const dialog = intro.querySelector('dialog');
+const enlarge = gallery.querySelector('.enlarge');
+const thumbs = intro.querySelector('.thumbs');
+const link = gallery.querySelector('a');
+let current = 0;
+const photos = Array.from(document.querySelectorAll('.cloud-project'), (project, index) => {
+  const image = project.querySelector('img').cloneNode();
+  image.removeAttribute('class');
+  image.loading = 'eager';
+  const title = project.querySelector('h2').textContent;
+  const button = document.createElement('button');
+  button.setAttribute('aria-label', title);
+  button.append(image.cloneNode());
+  button.onclick = () => showPhoto(index);
+  thumbs.append(button);
+  return { image, title, button, id: project.id };
+});
+
+function showPhoto(index) {
+  current = (index + photos.length) % photos.length;
+  const photo = photos[current];
+  enlarge.replaceChildren(photo.image);
+  link.href = '#' + photo.id;
+  link.querySelector('small').textContent = String(current + 1).padStart(2, '0') + ' / ' + String(photos.length).padStart(2, '0');
+  link.querySelector('span').textContent = photo.title;
+  photos.forEach(({ button }, i) => button.setAttribute('aria-pressed', i === current));
+}
+
+const [previous, next] = gallery.querySelectorAll('figcaption button');
+previous.onclick = () => showPhoto(current - 1);
+next.onclick = () => showPhoto(current + 1);
+intro.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') previous.click();
+  if (event.key === 'ArrowRight') next.click();
+});
+let start;
+enlarge.addEventListener('touchstart', e => {
+  start = e.touches.length === 1 ? e.touches[0] : null;
+}, { passive: true });
+enlarge.addEventListener('touchend', e => {
+  if (!start) return;
+  const dx = start.clientX - e.changedTouches[0].clientX;
+  const dy = start.clientY - e.changedTouches[0].clientY;
+  start = null;
+  if (Math.abs(dx) > Math.max(45, Math.abs(dy))) {
+    if (e.cancelable) e.preventDefault();
+    showPhoto(current + Math.sign(dx));
+  }
+}, { passive: false });
+enlarge.onclick = () => {
+  if (dialog.open) return dialog.close();
+  dialog.append(gallery);
+  enlarge.setAttribute('aria-label', 'Close full-window photograph');
+  dialog.showModal();
+};
+dialog.onclose = () => {
+  intro.insertBefore(gallery, dialog);
+  enlarge.setAttribute('aria-label', 'Open full-window photograph');
+};
+link.onclick = () => {
+  if (dialog.open) dialog.close();
+};
+showPhoto(0);
