@@ -21,20 +21,8 @@ export function mountModel(stage, source, signal) {
   scene.environment = studio.texture;
   scene.add(new THREE.HemisphereLight(0xf7edff, 0x48435b, 1.8), pivot);
   const camera = new THREE.PerspectiveCamera(42, 1, .1, 30);
-  camera.position.z = 3.45;
-  pivot.rotation.set(.09, .18, 0);
-  if (stage.closest('[data-model]')?.dataset.model.includes('headphones.obj')) {
-    object.traverse(part => {
-      if (!part.isMesh) return;
-      for (const old of [].concat(part.material)) old.dispose();
-      part.material = new THREE.MeshPhysicalMaterial({
-        vertexColors: true, metalness: .13, roughness: .49, clearcoat: .12,
-      });
-    });
-    const fill = new THREE.DirectionalLight(0xffeadc, 2.4);
-    fill.position.set(-2, 3, 5);
-    scene.add(fill);
-  }
+  camera.position.z = 5;
+  pivot.rotation.set(.25, -.55, 0);
 
   const controls = document.createElement('div');
   controls.className = 'model-controls';

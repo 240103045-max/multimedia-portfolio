@@ -1,34 +1,36 @@
-@media(max-width:800px){
- .masthead{height:68px}
- .links{gap:18px}
- .grid,.film-collection,.cloud-project,.home-about{grid-template-columns:100%;row-gap:40px}
- .cover{height:80svh;min-height:510px}
- .identity h1{font-size:32vw}
- .chapter--image-editing h1{font-size:13vw}
- .caption{left:var(--pad);bottom:24px;justify-content:space-between;gap:8px}
- .caption [data-open]{text-align:left;font-size:17px}
- .arrows button{width:45px;height:45px}
- .about-portrait img{width:100%}
- .chapter-intro{padding:36px 0}
- .chapter-intro h1{font-size:13vw}
- .chapter-nav,.footer{font-size:12px;gap:10px;flex-wrap:wrap}
- .cloud-figure{grid-row:1}
- .filters,.film-index{gap:14px;font-size:14px}
- .collection{gap:12px;margin-bottom:24px}
- .identity p{font-size:10px;letter-spacing:.04em}
- .model-controls button{font-size:13px;padding:10px}
+@media (max-width: 980px) {
+  .hero { gap: 22px; }
+  h1 { font-size: clamp(3.5rem, 8.5vw, 6rem); }
 }
-@media(max-width:540px){
- .links a:not(:first-child){display:none}
- .masthead{gap:16px}
- summary{padding-left:16px}
- .identity{margin-top:-20px}
- .filters{gap:12px;font-size:13px}
- .grid small{font-size:10px}
- .film-heading{font-size:14px}
- .film-heading .mono{display:none}
+@media (max-width: 740px) {
+  .masthead { min-height: 67px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-top: 32px; }
+  .intro { padding-bottom: 0; }
+  h1 { font-size: clamp(3.35rem, 16vw, 7.5rem); }
+  .intro-copy { margin-top: 28px; }
+  .stage { min-height: 0; aspect-ratio: 1.04; }
+  .work-heading { display: block; }
+  .work-heading p { margin-bottom: 12px; }
+  .discipline { min-height: 73px; }
 }
-@media(max-width:800px){
- .panorama img{transform:scale(1.055)}
- .panorama:after{background:linear-gradient(180deg,#07131dbd,transparent 26%,#07131d38 50%,transparent 70%,#061015cf),linear-gradient(90deg,#06131e80,transparent)}
+@media (max-width: 430px) {
+  :root { --gutter: 19px; }
+  .masthead-note { font-size: .55rem; letter-spacing: .04em; }
+  .wordmark { font-size: 1.32rem; }
+  .menu summary { gap: 8px; padding-inline: 10px; }
+  .discipline { grid-template-columns: 25px minmax(0, 1fr) auto; }
+  .category { display: none; }
+  .stage-top, .stage-bottom { inset-inline: 12px; }
+  .axis { left: 12px; }
+  figcaption { font-size: .58rem; }
+}
+@media (max-width: 740px) {
+  .feature-3d, .film-notes { grid-template-columns: minmax(0, 1fr); }
+  .feature-3d img { max-height: 360px; }
+  .discipline { min-height: 94px; }
+}
+
+@media (max-width: 740px) {
+  .hero h1 { font-size: clamp(3rem, 15.5vw, 7rem); }
+  .media-grid { grid-template-columns: minmax(0, 1fr); }
 }
