@@ -2,10 +2,12 @@
 
 MMS102 Final Project — Interactive Multimedia Portfolio Website
 
-## Homepage prototype
+## Ayala — selected work
 
-Run `python3 serve.py` from the project directory and open `http://localhost:8000/`.
+Run `python3 serve.py` from the project directory and open http://127.0.0.1:8000/. The local server supports byte-range requests for video playback.
 
-The homepage introduces Ayala and links to four separate HTML pages: Image Editing, Video Editing, Audio Editing and 3D Graphics. The Video Editing page contains four local films. The development server supports byte-range requests so browsers can seek through them. The chrome ribbon is original procedural geometry. Three.js renders its material and reflections in real time. Canvas 2D adds pointer-responsive marks to the exhibit. GSAP handles the introductory typography and magnetic link. Native smooth scrolling and CSS View Transitions support anchor navigation and the same-origin chapter pages. The static sculpture is a render of the same geometry.
+The home page and Image Editing share a photo viewer with thumbnails, swipe gestures, arrow keys and a full-window dialog. The first pair shows the Lightroom edit and original of Beyond the Clouds. Canvas 2D draws the before/after comparison. The home gallery filters photography, four films and the Maya headphone model. Audio Editing currently shows a decorative waveform pending audio submissions.
 
-Dependencies shipped under `assets/vendor`: [Three.js](https://threejs.org/) and [GSAP](https://gsap.com/). Typeface: [Space Grotesk](https://github.com/floriankarsten/space-grotesk), SIL Open Font License. The prototype runs locally with no build step.
+CSS animates photo crossfades, thumbnail zooms and menu transitions. Same-origin page transitions use the View Transitions API where available. Reduced-motion preferences disable these effects.
+
+The interactive OBJ viewer uses bundled [Three.js](https://threejs.org/) and OBJLoader. The bundled [Space Grotesk](https://github.com/floriankarsten/space-grotesk) font is licensed under the SIL Open Font License. No build step is required.

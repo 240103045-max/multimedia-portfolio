@@ -3,23 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17142b">
+  <meta name="theme-color" content="#101416">
   <title>Image Editing — Ayala</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/main.css?v=13">
+  <link rel="stylesheet" href="css/main.css?v=20">
   <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/responsive.css">
-  <script type="module" src="js/main.js"></script>
-  <script type="module" src="js/media.js"></script>
+  <link rel="stylesheet" href="css/responsive.css?v=20">
+  <script type="module" src="js/main.js?v=20"></script>
   <script type="module" src="js/beyond-clouds.js"></script>
 </head>
 <body id="top" class="chapter chapter--image-editing">
   <a class="skip" href="#content">Skip to content</a>
   <header class="masthead wrap">
     <a class="wordmark" href="index.html" aria-label="Ayala, home"><span aria-hidden="true">✳</span> AYALA<span class="period">.</span></a>
-    <span class="masthead-note">MULTIMEDIA PORTFOLIO<br>MMS102 / 2026</span>
+    <nav class="links"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact ↗</a></nav>
     <details class="menu">
-      <summary><span>Index</span><span class="menu-icon" aria-hidden="true"></span></summary>
+      <summary><span>Menu</span><span class="menu-icon" aria-hidden="true"></span></summary>
       <nav aria-label="Portfolio index">
         <a href="image-editing.html" aria-current="page">Image Editing <span aria-hidden="true">↗</span></a>
         <a href="video-editing.html">Video Editing <span aria-hidden="true">↗</span></a>
@@ -29,12 +28,22 @@
     </details>
   </header>
   <main id="content" class="wrap">
-    <header class="chapter-intro">
-      <a class="chapter-back mono" href="index.html#work">← ALL WORK</a>
-      <p class="mono">01 / STILL IMAGE</p>
-      <h1>Image Editing<span>.</span></h1>
-      <p class="chapter-lede">A space for still images, from photographic edits to digital compositions.</p>
-    </header>
+    <section class="cover" data-slider aria-label="Photography" tabindex="0">
+  <div class="panorama"></div>
+  <div class="identity">
+    <p class="mono">01 &nbsp; / &nbsp; Photography</p>
+    <h1>Image <em>Editing</em><span>.</span></h1>
+    <a href="#image-01">Compare edits <span>↓</span></a>
+  </div>
+  <div class="caption">
+    <button data-open aria-label="Open full photograph"><small class="mono" aria-live="polite"></small>Beyond the Clouds ↗</button>
+    <div class="arrows"><button aria-label="Previous photo">←</button><button aria-label="Next photo">→</button></div>
+  </div>
+</section>
+<dialog class="lightbox" aria-label="Full photograph"><form method="dialog"><button>Close ×</button></form><img alt=""></dialog>
+    <div class="prints strip">
+    <button data-photo="assets/images/beyond-the-clouds/after.jpg"><img src="assets/images/beyond-the-clouds/after.jpg" alt="Edited mountain landscape under clouds"><span>Edited</span></button>
+    <button data-photo="assets/images/beyond-the-clouds/before.jpg"><img src="assets/images/beyond-the-clouds/before.jpg" alt="Original mountain landscape under clouds"><span>Original</span></button></div>
     <section class="media-grid" aria-label="Image projects">
       <article class="cloud-project feature-3d" id="image-01" aria-labelledby="cloud-title">
         <div class="cloud-copy">
@@ -59,26 +68,6 @@
           <label class="cloud-slider" hidden>Before <input type="range" min="0" max="100" value="50" aria-label="Before and after split"> After</label>
           <p role="status" class="cloud-status"></p>
         </figure>
-      </article>
-      <article class="media-slot" data-kind="image" id="image-02">
-        <h2>Image 02</h2>
-        <div class="slot-controls"><label>Before<input type="file" accept="image/*" data-side="before"></label><label>After<input type="file" accept="image/*" data-side="after"></label><button type="button" data-open disabled>Full-screen view ↗</button></div>
-        <p class="slot-status" role="status"></p>
-      </article>
-      <article class="media-slot" data-kind="image" id="image-03">
-        <h2>Image 03</h2>
-        <div class="slot-controls"><label>Before<input type="file" accept="image/*" data-side="before"></label><label>After<input type="file" accept="image/*" data-side="after"></label><button type="button" data-open disabled>Full-screen view ↗</button></div>
-        <p class="slot-status" role="status"></p>
-      </article>
-      <article class="media-slot" data-kind="image" id="image-04">
-        <h2>Image 04</h2>
-        <div class="slot-controls"><label>Before<input type="file" accept="image/*" data-side="before"></label><label>After<input type="file" accept="image/*" data-side="after"></label><button type="button" data-open disabled>Full-screen view ↗</button></div>
-        <p class="slot-status" role="status"></p>
-      </article>
-      <article class="media-slot" data-kind="image" id="image-05">
-        <h2>Image 05</h2>
-        <div class="slot-controls"><label>Before<input type="file" accept="image/*" data-side="before"></label><label>After<input type="file" accept="image/*" data-side="after"></label><button type="button" data-open disabled>Full-screen view ↗</button></div>
-        <p class="slot-status" role="status"></p>
       </article>
     </section>
     <nav class="chapter-nav" aria-label="Explore other work"><a href="index.html#work">All work ↗</a> <a href="video-editing.html">Video Editing →</a></nav>
