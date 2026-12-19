@@ -11,7 +11,13 @@
   <link rel="stylesheet" href="css/responsive.css">
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/media.js"></script>
-  <script type="module" src="js/beyond-clouds.js"></script>
+  <script type="module" src="js/beyond-clouds.js?v=4"></script>
+  <style>
+    .cloud-figure[data-before] .cloud-frame { aspect-ratio: var(--photo-ratio); }
+    .cloud-figure[data-before] .cloud-preview { inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .cloud-dialog .cloud-figure[data-before] { width: min(100%, calc((100dvh - 190px) * var(--photo-ratio))); }
+    .cloud-project:has([data-before]) h2 { overflow-wrap: anywhere; }
+  </style>
 </head>
 <body id="top" class="chapter chapter--image-editing">
   <a class="skip" href="#content">Skip to content</a>
@@ -60,20 +66,80 @@
           <p role="status" class="cloud-status"></p>
         </figure>
       </article>
-      <article class="media-slot" data-kind="image" id="image-02">
-        <h2>Image 02</h2>
-        <div class="slot-controls"><label>Before<input type="file" accept="image/*" data-side="before"></label><label>After<input type="file" accept="image/*" data-side="after"></label><button type="button" data-open disabled>Full-screen view ↗</button></div>
-        <p class="slot-status" role="status"></p>
+      <article class="cloud-project feature-3d" id="image-02" aria-labelledby="autumn-silence-title">
+        <div class="cloud-copy">
+          <p class="mono">Cinematic Color Grading</p>
+          <h2 id="autumn-silence-title">Autumn Silence</h2>
+          <p>A cinematic transformation of an ordinary autumn scene through warm highlights, cooler shadows, enhanced contrast and selective color emphasis on red foliage.</p>
+          <dl class="tool-index">
+            <div><dt>Artist</dt><dd>Ayala</dd></div>
+            <div><dt>Software</dt><dd>Adobe Photoshop &amp; Lightroom</dd></div>
+            <div><dt>Techniques</dt><dd>Split toning, contrast adjustment and selective color.</dd></div>
+            <div><dt>Work performed</dt><dd>I warmed the roof and pavement, cooled the shadows between the trees and brought out the red leaves against the muted branches.</dd></div>
+          </dl>
+        </div>
+        <figure class="cloud-figure" data-before="assets/images/autumn-silence-before.webp" style="--photo-ratio: 1179 / 1556">
+          <div class="cloud-frame">
+            <img class="cloud-preview" src="assets/images/autumn-silence-after.webp" width="1179" height="1556" alt="Red autumn foliage above a small wooden building" loading="lazy">
+            <canvas class="cloud-canvas" width="1179" height="1556" hidden aria-hidden="true"></canvas>
+          </div>
+          <figcaption class="cloud-controls">
+            <button type="button" data-compare aria-pressed="false">Compare Before / After</button>
+            <button type="button" data-full>Full-screen view ↗</button>
+          </figcaption>
+          <label class="cloud-slider" hidden>Before <input type="range" min="0" max="100" value="50" aria-label="Autumn Silence before and after split"> After</label>
+          <p role="status" class="cloud-status"></p>
+        </figure>
       </article>
-      <article class="media-slot" data-kind="image" id="image-03">
-        <h2>Image 03</h2>
-        <div class="slot-controls"><label>Before<input type="file" accept="image/*" data-side="before"></label><label>After<input type="file" accept="image/*" data-side="after"></label><button type="button" data-open disabled>Full-screen view ↗</button></div>
-        <p class="slot-status" role="status"></p>
+      <article class="cloud-project feature-3d" id="image-03" aria-labelledby="after-the-storm-title">
+        <div class="cloud-copy">
+          <p class="mono">Landscape Color Grading</p>
+          <h2 id="after-the-storm-title">After the Storm</h2>
+          <p>A dramatic mountain landscape enhanced through stronger contrast, deeper blue tones, warm highlights and increased rainbow visibility.</p>
+          <dl class="tool-index">
+            <div><dt>Artist</dt><dd>Ayala</dd></div>
+            <div><dt>Software</dt><dd>Adobe Photoshop &amp; Lightroom</dd></div>
+            <div><dt>Techniques</dt><dd>Tonal contrast, blue saturation and highlight warming.</dd></div>
+            <div><dt>Work performed</dt><dd>I deepened the storm clouds around the rainbow and warmed the sunlit peaks to separate them from the darker foothills.</dd></div>
+          </dl>
+        </div>
+        <figure class="cloud-figure" data-before="assets/images/after-the-storm-before.webp" style="--photo-ratio: 1179 / 660">
+          <div class="cloud-frame">
+            <img class="cloud-preview" src="assets/images/after-the-storm-after.webp" width="1179" height="660" alt="Rainbow over mountain peaks and yellow roadside signs" loading="lazy">
+            <canvas class="cloud-canvas" width="1179" height="660" hidden aria-hidden="true"></canvas>
+          </div>
+          <figcaption class="cloud-controls">
+            <button type="button" data-compare aria-pressed="false">Compare Before / After</button>
+            <button type="button" data-full>Full-screen view ↗</button>
+          </figcaption>
+          <label class="cloud-slider" hidden>Before <input type="range" min="0" max="100" value="50" aria-label="After the Storm before and after split"> After</label>
+          <p role="status" class="cloud-status"></p>
+        </figure>
       </article>
-      <article class="media-slot" data-kind="image" id="image-04">
-        <h2>Image 04</h2>
-        <div class="slot-controls"><label>Before<input type="file" accept="image/*" data-side="before"></label><label>After<input type="file" accept="image/*" data-side="after"></label><button type="button" data-open disabled>Full-screen view ↗</button></div>
-        <p class="slot-status" role="status"></p>
+      <article class="cloud-project feature-3d" id="image-04" aria-labelledby="somewhere-in-the-mountains-title">
+        <div class="cloud-copy">
+          <p class="mono">Vintage Film Aesthetic</p>
+          <h2 id="somewhere-in-the-mountains-title">Somewhere in the Mountains</h2>
+          <p>A mountain landscape transformed into a nostalgic film-inspired photograph with rich green tones, soft atmospheric lighting and visible film grain.</p>
+          <dl class="tool-index">
+            <div><dt>Artist</dt><dd>Ayala</dd></div>
+            <div><dt>Software</dt><dd>Adobe Photoshop &amp; Lightroom</dd></div>
+            <div><dt>Techniques</dt><dd>Green color grading, softened highlights and film grain.</dd></div>
+            <div><dt>Work performed</dt><dd>I enriched the meadow greens, softened the light over the distant ridge and added grain across the frame.</dd></div>
+          </dl>
+        </div>
+        <figure class="cloud-figure" data-before="assets/images/somewhere-in-the-mountains-before.webp" style="--photo-ratio: 2560 / 1674">
+          <div class="cloud-frame">
+            <img class="cloud-preview" src="assets/images/somewhere-in-the-mountains-after.webp" width="2560" height="1674" alt="White yurt in a green valley surrounded by forest" loading="lazy">
+            <canvas class="cloud-canvas" width="2560" height="1674" hidden aria-hidden="true"></canvas>
+          </div>
+          <figcaption class="cloud-controls">
+            <button type="button" data-compare aria-pressed="false">Compare Before / After</button>
+            <button type="button" data-full>Full-screen view ↗</button>
+          </figcaption>
+          <label class="cloud-slider" hidden>Before <input type="range" min="0" max="100" value="50" aria-label="Somewhere in the Mountains before and after split"> After</label>
+          <p role="status" class="cloud-status"></p>
+        </figure>
       </article>
       <article class="media-slot" data-kind="image" id="image-05">
         <h2>Image 05</h2>
