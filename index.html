@@ -10,14 +10,15 @@
   <link rel="stylesheet" href="css/main.css?v=20">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css?v=20">
-  <script type="module" src="js/main.js?v=20"></script>
+  <script type="module" src="js/main.js?v=21"></script>
   <script type="module" src="js/media.js"></script>
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body id="top" class="home">
   <a class="skip" href="#content">Skip to content</a>
   <header class="masthead wrap">
     <a class="wordmark" href="#top" aria-label="Ayala, home"><span aria-hidden="true">✳</span> AYALA<span class="period">.</span></a>
-    <nav class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav>
+    <nav class="links"><a href="#works">Works</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav>
     <details class="menu">
       <summary><span>Menu</span><span class="menu-icon" aria-hidden="true"></span></summary>
       <nav aria-label="Portfolio index">
@@ -31,31 +32,71 @@
     </details>
   </header>
   <main class="wrap" id="content">
-    <section class="cover" data-slider aria-label="Photography" tabindex="0">
-  <div class="panorama"></div>
-  <div class="identity">
-    <p class="mono">Multimedia designer &nbsp; / &nbsp; SDU University</p>
-    <h1>Ayala<span>.</span></h1>
-    <a href="#work">Explore work <span>↓</span></a>
-  </div>
-  <div class="caption">
-    <button data-open aria-label="Open full photograph"><small class="mono" aria-live="polite"></small>Beyond the Clouds ↗</button>
-    <div class="arrows"><button aria-label="Previous photo">←</button><button aria-label="Next photo">→</button></div>
-  </div>
-</section>
-<dialog class="lightbox" aria-label="Full photograph"><form method="dialog"><button>Close ×</button></form><img alt=""></dialog>
-    <section id="work">
-<header class="collection"><h2>Selected <em>work</em></h2><div class="filters"><button aria-pressed="true">All</button><button aria-pressed="false">Photography</button><button aria-pressed="false">Film</button><button aria-pressed="false">3D</button><a href="audio-editing.html">Audio ↗</a></div></header>
-<div class="grid">
-<article data-type="Photography">
-    <div class="prints">
-    <button data-photo="assets/images/beyond-the-clouds/after.jpg"><img src="assets/images/beyond-the-clouds/after.jpg" alt="Edited mountain landscape under clouds"><span>Edited</span></button>
-    <button data-photo="assets/images/beyond-the-clouds/before.jpg"><img src="assets/images/beyond-the-clouds/before.jpg" alt="Original mountain landscape under clouds"><span>Original</span></button></div><a href="image-editing.html#image-01">Beyond the Clouds <small>Photography ↗</small></a></article>
-<a data-type="Film" href="video-editing.html#film-01"><div class="still"><video muted playsinline preload="metadata" src="assets/video/film-03.m4v#t=0.3"></video><b>▶</b></div>Video Edit 01 <small>Film ↗</small></a>
-<article data-type="3D" data-kind="model" data-model="assets/models/headphones.obj"><div class="model-stage" hidden></div><p class="slot-status" role="status"></p><a href="3d-graphics.html">Headphones <small>3D Graphics ↗</small></a></article>
-<a data-type="Film" href="video-editing.html#film-02"><div class="still"><video muted playsinline preload="metadata" src="assets/video/film-01.mp4#t=0.3"></video><b>▶</b></div>Video Edit 02 <small>Film ↗</small></a>
-    <a data-type="Film" href="video-editing.html#film-03"><div class="still"><video muted playsinline preload="metadata" src="assets/video/film-02.mp4#t=0.3"></video><b>▶</b></div>Video Edit 03 <small>Film ↗</small></a>
-    <a data-type="Film" href="video-editing.html#film-04"><div class="still"><video muted playsinline preload="metadata" src="assets/video/film-04.mov#t=0.3"></video><b>▶</b></div>Video Edit 04 <small>Film ↗</small></a></div></section>
+    <section class="opening">
+      <div>
+        <p class="mono">Multimedia design &nbsp; / &nbsp; SDU University</p>
+        <h1 aria-label="Portfolio Ayala">Portfolio<br><em>Ayala</em><span>.</span></h1>
+        <a class="down" href="#work">Explore work ↓</a>
+      </div>
+      <figure class="mountain">
+        <div class="split">
+          <img src="assets/images/beyond-the-clouds/after.jpg" alt="Blue mountain ridges beneath low clouds">
+          <img src="assets/images/beyond-the-clouds/before.jpg" alt="Original mountain landscape">
+          <i aria-hidden="true">↔</i>
+          <input type="range" min="0" max="100" value="38" aria-label="Beyond the Clouds — original and edited comparison">
+        </div>
+        <figcaption><a href="image-editing.html#image-01">Beyond the Clouds ↗</a>
+          <button data-split="100">Original</button><button data-split="38">Compare</button><button data-split="0">Edited</button>
+        </figcaption>
+      </figure>
+    </section>
+    <nav id="work" class="jump" aria-label="Portfolio sections">
+      <a href="#part-1"><small>01</small>Photography ↓</a>
+      <a href="#part-2"><small>02</small>Film ↓</a>
+      <a href="#part-3"><small>03</small>3D ↓</a>
+      <a href="#part-4"><small>04</small>Audio ↓</a>
+    </nav>
+    <section class="chapter-block" id="part-1">
+      <header><h2><small>01</small>Photography</h2><a href="image-editing.html">Image Editing ↗</a></header>
+      <div class="photographs">
+        <a href="image-editing.html#autumn-silence"><img loading="lazy" src="assets/images/autumn-silence-after.webp" alt=""><small>01</small>Autumn Silence</a>
+        <a href="image-editing.html#after-the-storm"><img loading="lazy" src="assets/images/after-the-storm-after.webp" alt=""><small>02</small>After the Storm</a>
+        <a href="image-editing.html#somewhere-in-the-mountains"><img loading="lazy" src="assets/images/somewhere-in-the-mountains-after.webp" alt=""><small>03</small>Somewhere in the Mountains</a>
+        <a href="image-editing.html#image-01"><img loading="lazy" src="assets/images/beyond-the-clouds/after.jpg" alt=""><small>04</small>Beyond the Clouds</a>
+      </div>
+    </section>
+    <section class="chapter-block" id="part-2">
+      <header><h2><small>02</small>Film</h2><a href="video-editing.html">Video Editing ↗</a></header>
+      <div class="screening">
+        <video src="assets/video/film-03.m4v" controls playsinline preload="metadata" aria-label="Video Edit 01"></video>
+        <div class="playlist">
+          <button data-film="assets/video/film-03.m4v" aria-pressed="true">Video Edit 01<small>00:34</small></button>
+          <button data-film="assets/video/film-01.mp4" aria-pressed="false">Video Edit 02<small>00:34</small></button>
+          <button data-film="assets/video/film-02.mp4" aria-pressed="false">Video Edit 03<small>00:18</small></button>
+          <button data-film="assets/video/film-04.mov" aria-pressed="false">Video Edit 04<small>00:19</small></button>
+          <a href="video-editing.html#film-01">Open film ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="chapter-block" id="part-3">
+      <header><h2><small>03</small>3D</h2><a href="3d-graphics.html">3D Graphics ↗</a></header>
+      <article data-type="3D" data-kind="model" data-model="assets/models/headphones.obj"><div class="model-stage" hidden></div><p class="slot-status" role="status"></p><a href="3d-graphics.html">Headphones <small>3D Graphics ↗</small></a></article>
+    </section>
+    <section class="chapter-block" id="part-4">
+      <header><h2><small>04</small>Audio</h2><a href="audio-editing.html">Audio Editing ↗</a></header>
+      <a class="sound" href="audio-editing.html"><canvas width="1200" height="250" aria-hidden="true"></canvas>Sound studies in progress ↗</a>
+    </section>
+    <section class="chapter-block" id="works"><header><h2>Works</h2><small>01 — 09</small></header>
+      <a class="directory" href="image-editing.html#autumn-silence"><small>01</small>Autumn Silence<span>Photography ↗</span></a>
+      <a class="directory" href="image-editing.html#after-the-storm"><small>02</small>After the Storm<span>Photography ↗</span></a>
+      <a class="directory" href="image-editing.html#somewhere-in-the-mountains"><small>03</small>Somewhere in the Mountains<span>Photography ↗</span></a>
+      <a class="directory" href="image-editing.html#image-01"><small>04</small>Beyond the Clouds<span>Photography ↗</span></a>
+      <a class="directory" href="video-editing.html#film-01"><small>05</small>Video Edit 01<span>Film ↗</span></a>
+      <a class="directory" href="video-editing.html#film-02"><small>06</small>Video Edit 02<span>Film ↗</span></a>
+      <a class="directory" href="video-editing.html#film-03"><small>07</small>Video Edit 03<span>Film ↗</span></a>
+      <a class="directory" href="video-editing.html#film-04"><small>08</small>Video Edit 04<span>Film ↗</span></a>
+      <a class="directory" href="3d-graphics.html#model-01"><small>09</small>Headphones<span>3D ↗</span></a>
+    </section>
     <section class="home-about" id="about" aria-labelledby="about-title">
       <header class="about-heading">
         <h2 id="about-title">About Me<span>.</span></h2>

@@ -66,3 +66,4 @@
  .notes h2{margin:12px 0 18px}
  .viewer figcaption{position:fixed;bottom:10px;left:0;right:0}
 }
+@media(max-width:800px){.study:first-child .notes{order:0}}

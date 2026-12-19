@@ -1,56 +1,40 @@
 import { mountNavigation } from './transitions.js';
 mountNavigation();
 
-const cover = document.querySelector('[data-slider]');
-if (cover) {
-  const photos = [...document.querySelectorAll('[data-photo]')];
-  const box = document.querySelector('.lightbox');
-  const images = photos.map(photo => photo.querySelector('img').cloneNode());
-  cover.querySelector('.panorama').append(...images);
-  let current = 0;
-  function show(index) {
-    current = (index + photos.length) % photos.length;
-    photos.forEach((photo, i) => {
-      photo.setAttribute('aria-pressed', i === current);
-      images[i].classList.toggle('active', i === current);
-    });
-    const count = n => String(n).padStart(2, '0');
-    cover.querySelector('small').textContent = count(current + 1) + ' / ' + count(photos.length) + '  ·  ' + photos[current].textContent;
-    box.querySelector('img').replaceWith(images[current].cloneNode());
+const split = document.querySelector('.split');
+if (split) {
+  const range = split.querySelector('input');
+  const buttons = document.querySelectorAll('[data-split]');
+  function update() {
+    split.style.setProperty('--cut',range.value + '%');
+    split.querySelector("i").hidden = range.value === "0" || range.value === "100";
+    for (const button of buttons) {
+      const selected = range.value === '0' || range.value === '100' ? range.value : '38';
+      button.setAttribute('aria-pressed',button.dataset.split === selected);
+    }
   }
-  photos.forEach((photo,i) => photo.onclick = () => {
-    show(i);
-    cover.focus({preventScroll:true});
-    window.scrollTo(0,0);
-  });
-  cover.querySelectorAll('.arrows button').forEach((button,i) => {
-    button.onclick = () => show(current + (i ? 1 : -1));
-  });
-  cover.querySelector('[data-open]').onclick = () => box.showModal();
-  for (const area of [cover,box]) {
-    area.addEventListener('keydown',event => {
-      if (event.key === 'ArrowLeft') show(current - 1);
-      if (event.key === 'ArrowRight') show(current + 1);
-    });
-    let start;
-    area.addEventListener('touchstart',e => start = e.touches[0],{passive:true});
-    area.addEventListener('touchend',e => {
-      if (!start) return;
-      const dx = start.clientX - e.changedTouches[0].clientX;
-      const dy = start.clientY - e.changedTouches[0].clientY;
-      if (Math.abs(dx) > Math.max(45, Math.abs(dy))) show(current + Math.sign(dx));
-      start = null;
-    });
-  }
-  show(0);
+  range.oninput = update;
+  for (const button of buttons) button.onclick = () => {
+    range.value = button.dataset.split;
+    update();
+  };
+  update();
 }
-const filters = document.querySelectorAll('.filters button');
-for (const button of filters) button.onclick = () => {
-  for (const item of filters) item.setAttribute('aria-pressed',item === button);
-  for (const card of document.querySelectorAll('[data-type]')) {
-    card.hidden = button.textContent !== 'All' && card.dataset.type !== button.textContent;
-  }
-};
+
+const films = document.querySelectorAll('[data-film]');
+films.forEach((button,index) => {
+  button.onclick = () => {
+    const player = document.querySelector('.screening video');
+    if (button.getAttribute('aria-pressed') !== 'true') {
+      player.pause();
+      player.src = button.dataset.film;
+      player.setAttribute('aria-label',button.firstChild.textContent);
+      films.forEach(item => item.setAttribute('aria-pressed',item === button));
+      document.querySelector('.playlist a').hash = 'film-0' + (index + 1);
+    }
+    player.play().catch(() => player.focus());
+  };
+});
 
 const sound = document.querySelector('.sound canvas');
 if (sound) {
