@@ -19,14 +19,14 @@ for (const slot of document.querySelectorAll('[data-kind]')) {
   let modelController;
   if (slot.dataset.model) {
     const controller = new AbortController();
-    Promise.all([import('./model-view.js'), fetch(slot.dataset.model, { signal: controller.signal })])
+    Promise.all([import('./model-view.js?v=4'), fetch(slot.dataset.model, { signal: controller.signal })])
       .then(async ([{ mountModel }, response]) => {
         if (!response.ok) throw new Error('Model unavailable');
         const source = await response.text();
         if (!controller.signal.aborted) mountModel(slot.querySelector('.model-stage'), source, controller.signal);
       })
       .catch(() => {
-        if (!controller.signal.aborted) status.textContent = 'Could not open the headphone model.';
+        if (!controller.signal.aborted) status.textContent = 'Could not open this model.';
       });
   }
 
@@ -40,7 +40,7 @@ for (const slot of document.querySelectorAll('[data-kind]')) {
       modelController = controller;
       const stage = slot.querySelector('.model-stage');
       try {
-        const { mountModel } = await import('./model-view.js');
+        const { mountModel } = await import('./model-view.js?v=4');
         const raw = await file.text();
         if (!controller.signal.aborted) mountModel(stage, raw, controller.signal);
       } catch {

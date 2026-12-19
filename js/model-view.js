@@ -1,17 +1,20 @@
+import { finishModel } from './finishes.js';
 import * as THREE from '../assets/vendor/three.module.min.js';
 import { OBJLoader } from '../assets/vendor/OBJLoader.js';
-import { createStudio } from './scene3d.js?v=3';
+import { createStudio } from './scene3d.js?v=7';
 
 export function mountModel(stage, source, signal) {
   const object = new OBJLoader().parse(source);
+  finishModel(object);
   const bounds = new THREE.Box3().setFromObject(object);
-  const size = bounds.getSize(new THREE.Vector3()).length();
-  if (!Number.isFinite(size) || size <= 0) throw new Error('Empty model');
+  const size = bounds.getSize(new THREE.Vector3());
+  const extent = Math.max(size.x, size.y, size.z);
+  if (!Number.isFinite(extent) || extent <= 0) throw new Error('Empty model');
 
   object.position.sub(bounds.getCenter(new THREE.Vector3()));
   const pivot = new THREE.Group();
   pivot.add(object);
-  pivot.scale.setScalar(3 / size);
+  pivot.scale.setScalar(3.25 / extent);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
@@ -20,8 +23,11 @@ export function mountModel(stage, source, signal) {
   const studio = createStudio(renderer);
   scene.environment = studio.texture;
   scene.add(new THREE.HemisphereLight(0xf7edff, 0x48435b, 1.8), pivot);
+  const key = new THREE.DirectionalLight(0xffeadc, 2);
+  key.position.set(-2, 4, 5);
+  scene.add(key);
   const camera = new THREE.PerspectiveCamera(42, 1, .1, 30);
-  camera.position.z = 5;
+  camera.position.z = stage.closest('[data-model$="chest.obj"]') ? 5.8 : 5;
   pivot.rotation.set(.25, -.55, 0);
 
   const controls = document.createElement('div');
@@ -70,7 +76,10 @@ export function mountModel(stage, source, signal) {
     observer.disconnect();
     object.traverse(node => {
       node.geometry?.dispose();
-      for (const material of [].concat(node.material || [])) material.dispose();
+      for (const material of [].concat(node.material || [])) {
+        material.map?.dispose();
+        material.dispose();
+      }
     });
     studio.dispose();
     renderer.dispose();

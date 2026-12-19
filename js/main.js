@@ -23,7 +23,7 @@ async function applyMotionPreference() {
   firstVisit = false;
   if (!reduced.matches) mountTraces(stage, signal);
   try {
-    const { mountScene } = await import('./scene3d.js?v=6');
+    const { mountScene } = await import('./scene3d.js?v=7');
     if (!signal.aborted) await mountScene(stage, signal, reduced.matches);
   } catch {
     if (!signal.aborted) stage.querySelector('#scene-state').textContent = 'MODEL UNAVAILABLE';

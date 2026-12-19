@@ -1,3 +1,4 @@
+import { finishModel } from './finishes.js';
 import * as THREE from '../assets/vendor/three.module.min.js';
 
 import { OBJLoader } from '../assets/vendor/OBJLoader.js';
@@ -30,8 +31,8 @@ export function createStudio(renderer) {
 }
 
 export async function mountScene(stage, signal, reducedMotion = false) {
-  const response = await fetch(new URL('../assets/models/headphones.obj?v=3', import.meta.url), { signal });
-  if (!response.ok) throw new Error('Headphone model unavailable');
+  const response = await fetch(new URL('../assets/models/airship.obj', import.meta.url), { signal });
+  if (!response.ok) throw new Error('Airship model unavailable');
   const source = await response.text();
   if (signal.aborted) return;
   const mount = stage.querySelector('.scene');
@@ -40,37 +41,21 @@ export async function mountScene(stage, signal, reducedMotion = false) {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.45));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.42;
+  renderer.toneMappingExposure = 1.04;
   mount.append(renderer.domElement);
 
   const world = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, .1, 25);
   const environment = createStudio(renderer);
   world.environment = environment.texture;
-  const headphones = new OBJLoader().parse(source);
-  const bounds = new THREE.Box3().setFromObject(headphones);
+  const ship = new OBJLoader().parse(source);
+  finishModel(ship);
+  const bounds = new THREE.Box3().setFromObject(ship);
   const size = bounds.getSize(new THREE.Vector3());
   const scale = 3.65 / Math.max(size.x, size.y, size.z);
+  ship.position.sub(bounds.getCenter(new THREE.Vector3()));
   const model = new THREE.Group();
-  model.add(headphones);
-  // Frame the headset itself, while accounting for the trailing cable.
-  const headsetBounds = new THREE.Box3();
-  for (const part of headphones.children) {
-    if (/^(pCube[1-3]|pCylinder(3|7|8|10|11|21)|polySurface[12])$/.test(part.name)) {
-      headsetBounds.expandByObject(part);
-    }
-  }
-  const center = bounds.getCenter(new THREE.Vector3());
-  if (!headsetBounds.isEmpty()) center.lerp(headsetBounds.getCenter(new THREE.Vector3()), .55);
-  headphones.position.sub(center);
-  const material = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, vertexColors: true, metalness: .13, roughness: .49, clearcoat: .12,
-  });
-  headphones.traverse(item => {
-    if (!item.isMesh) return;
-    for (const original of [].concat(item.material)) original.dispose();
-    item.material = material;
-  });
+  model.add(ship);
   const fill = new THREE.DirectionalLight(0xffeadc, 2.4);
   fill.position.set(-2, 3, 5);
   world.add(model, fill, new THREE.HemisphereLight(0xe1ebff, 0x514355, 1.35));
@@ -81,7 +66,7 @@ export async function mountScene(stage, signal, reducedMotion = false) {
   let lost = false;
   let frame = 0;
   let firstFrame;
-  const base = new THREE.Vector3(.04, .12, 0);
+  const base = new THREE.Vector3(.12, -.44, -.045);
   model.rotation.set(base.x, base.y, base.z);
 
   function resize() {
@@ -171,8 +156,11 @@ export async function mountScene(stage, signal, reducedMotion = false) {
     cancelAnimationFrame(frame);
     resizeObserver.disconnect();
     visibilityObserver.disconnect();
-    headphones.traverse(item => item.geometry?.dispose());
-    material.dispose();
+    ship.traverse(item => {
+      item.geometry?.dispose();
+      item.material?.map?.dispose();
+      item.material?.dispose();
+    });
     environment.dispose();
     renderer.dispose();
     renderer.domElement.remove();
