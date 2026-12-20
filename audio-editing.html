@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script type="module" src="js/main.js"></script>
-  <script type="module" src="js/media.js"></script>
+  <script type="module" src="js/media.js?v=6"></script>
 </head>
 <body id="top" class="chapter chapter--audio-editing">
   <a class="skip" href="#content">Skip to content</a>
@@ -32,35 +32,51 @@
       <a class="chapter-back mono" href="index.html#work">← ALL WORK</a>
       <p class="mono">03 / SOUND</p>
       <h1>Audio Editing<span>.</span></h1>
-      <p class="chapter-lede">A space for recordings, sound design and audio post-production.</p>
+      <p class="chapter-lede">Four sound studies, from the crackle of a hearth to a late-night radio broadcast.</p>
     </header>
     <section class="media-grid" aria-label="Track projects">
       <article class="media-slot" data-kind="audio" id="audio-01">
-        <h2>Track 01</h2>
-        <div class="slot-controls"><label>Choose audio<input type="file" accept="audio/*"></label><canvas class="wave" width="640" height="100" aria-hidden="true"></canvas><audio controls hidden></audio></div>
+        <p class="mono">01 / Soundscape · 0:26</p>
+        <h2>Inside a Yurt</h2>
+        <div class="slot-controls">
+          <canvas class="wave" width="640" height="100" data-peaks="19,31,31,28,34,34,25,30,35,39,36,33,39,35,34,33,41,28,27,35,28,25,30,34,32,39,30,28,39,32,36,33,27,36,36,20,31,37,35,28,35,38,34,42,37,30,44,37,28,27,27,34,41,35,25,37,38,26,35,32,33,33,32,22,33,40,33,29,35,35,30,40,35,28,35,29,33,28,34,32,38,30,25,36,37,24,31,28,32,26,21,32,40,38,30,37,36,35,40,37,29,35,34,29,32,28,32,37,38,33,38,35,33,36,34,31,32,39,33,36,23,23,25,17,21,13,11,9" aria-hidden="true"></canvas>
+          <audio controls preload="none" aria-label="Inside a Yurt" src="assets/audio/inside-a-yurt.wav"></audio>
+        </div>
         <p class="slot-status" role="status"></p>
+        <p>A steppe wind surrounds a quiet hearth. Short, synthesized string plucks answer the crackle of the fire.</p>
       </article>
       <article class="media-slot" data-kind="audio" id="audio-02">
-        <h2>Track 02</h2>
-        <div class="slot-controls"><label>Choose audio<input type="file" accept="audio/*"></label><canvas class="wave" width="640" height="100" aria-hidden="true"></canvas><audio controls hidden></audio></div>
+        <p class="mono">02 / Sound design · 0:25</p>
+        <h2>The Airship</h2>
+        <div class="slot-controls">
+          <canvas class="wave" width="640" height="100" data-peaks="8,13,35,44,33,12,13,38,15,13,13,15,24,20,18,17,34,16,16,17,17,17,18,16,17,18,25,25,23,22,25,26,23,22,40,21,23,22,25,25,24,25,23,22,23,22,26,24,38,29,27,27,25,29,32,26,28,29,26,28,33,32,31,29,32,30,31,29,34,31,33,34,32,34,35,31,33,32,32,34,34,33,33,39,35,33,36,34,33,31,31,33,36,28,28,33,31,33,33,29,29,30,33,31,41,33,31,33,33,31,31,31,31,30,29,30,26,27,26,25,22,23,19,19,17,14,13,9" aria-hidden="true"></canvas>
+          <audio controls preload="none" aria-label="The Airship" src="assets/audio/the-airship.wav"></audio>
+        </div>
         <p class="slot-status" role="status"></p>
+        <p>Propellers accelerate beneath a signal bell. Layered bursts of steam and panned wind follow the airship as it lifts off.</p>
       </article>
       <article class="media-slot" data-kind="audio" id="audio-03">
-        <h2>Track 03</h2>
-        <div class="slot-controls"><label>Choose audio<input type="file" accept="audio/*"></label><canvas class="wave" width="640" height="100" aria-hidden="true"></canvas><audio controls hidden></audio></div>
+        <p class="mono">03 / Voice processing · 0:22</p>
+        <h2>Retro Radio</h2>
+        <div class="slot-controls">
+          <canvas class="wave" width="640" height="100" data-peaks="8,14,27,29,30,32,31,30,30,31,30,30,32,37,40,36,38,33,36,25,20,17,16,40,41,37,39,40,43,42,44,44,44,41,18,22,40,41,16,40,40,40,41,40,41,42,36,35,20,19,40,43,40,41,42,43,42,42,41,40,32,16,17,42,42,41,42,40,42,43,31,19,40,42,42,41,41,42,42,40,42,37,16,15,41,42,43,42,20,20,43,42,43,42,42,42,43,42,39,15,16,15,15,31,30,30,32,39,39,36,38,38,39,35,31,31,33,27,24,22,18,14,11,10,8,7,6,4" aria-hidden="true"></canvas>
+          <audio controls preload="none" aria-label="Retro Radio" src="assets/audio/retro-radio.wav"></audio>
+        </div>
         <p class="slot-status" role="status"></p>
+        <p>A late-night broadcast from Almaty. A narrow frequency band, soft distortion and tuning noise give a synthetic voice the sound of an AM receiver.</p>
       </article>
       <article class="media-slot" data-kind="audio" id="audio-04">
-        <h2>Track 04</h2>
-        <div class="slot-controls"><label>Choose audio<input type="file" accept="audio/*"></label><canvas class="wave" width="640" height="100" aria-hidden="true"></canvas><audio controls hidden></audio></div>
+        <p class="mono">04 / Ambient music · 0:30</p>
+        <h2>Dreamcore</h2>
+        <div class="slot-controls">
+          <canvas class="wave" width="640" height="100" data-peaks="8,12,16,16,17,21,27,35,36,35,43,39,37,31,29,31,39,41,38,39,39,38,37,29,32,32,33,33,33,31,36,37,36,39,38,33,33,33,34,39,40,40,40,37,38,37,30,33,33,33,31,30,32,38,37,39,40,35,35,31,29,34,43,39,40,42,37,38,35,29,32,32,31,33,32,30,37,36,38,43,37,38,34,34,41,42,40,41,39,35,37,34,36,36,38,34,31,31,33,38,36,42,44,36,32,31,31,39,41,39,39,38,39,37,35,30,31,33,33,28,25,21,17,13,9,7,5,3" aria-hidden="true"></canvas>
+          <audio controls preload="none" aria-label="Dreamcore" src="assets/audio/dreamcore.wav"></audio>
+        </div>
         <p class="slot-status" role="status"></p>
-      </article>
-      <article class="media-slot" data-kind="audio" id="audio-05">
-        <h2>Track 05</h2>
-        <div class="slot-controls"><label>Choose audio<input type="file" accept="audio/*"></label><canvas class="wave" width="640" height="100" aria-hidden="true"></canvas><audio controls hidden></audio></div>
-        <p class="slot-status" role="status"></p>
+        <p>A glassy melody drifts over slowly shifting chords. Reversed notes lead into the melody while delayed echoes alternate between left and right.</p>
       </article>
     </section>
+    <p>Project direction by Ayala · Audio generated and mixed with AI assistance using Python and NumPy. Retro Radio features the macOS Samantha voice.</p>
     <nav class="chapter-nav" aria-label="Explore other work"><a href="video-editing.html">← Video Editing</a> <a href="index.html#work">All work ↗</a> <a href="3d-graphics.html">3D Graphics →</a></nav>
   </main>
   <footer class="footer wrap mono"><span>AYALA / MMS102</span><a href="#top">BACK TO TOP ↑</a></footer>

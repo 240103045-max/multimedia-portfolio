@@ -7,7 +7,7 @@ document.body.append(dialog);
 const [before, after] = dialog.querySelectorAll('img');
 const slider = dialog.querySelector('input');
 slider.addEventListener('input', () => dialog.style.setProperty('--split', slider.value + '%'));
-let audioContext;
+
 
 for (const slot of document.querySelectorAll('[data-kind]')) {
   const inputs = slot.querySelectorAll('input[type="file"]');
@@ -90,34 +90,22 @@ for (const slot of document.querySelectorAll('[data-kind]')) {
   if (kind !== 'audio') continue;
   const canvas = slot.querySelector('canvas');
   const paint = canvas.getContext('2d');
-  let analyser, samples, frame = 0;
+  const peaks = canvas.dataset.peaks.split(',').map(Number);
   function draw() {
     paint.clearRect(0, 0, canvas.width, canvas.height);
-    analyser?.getByteTimeDomainData(samples);
-    paint.strokeStyle = getComputedStyle(slot).getPropertyValue('--chapter-accent').trim();
-    paint.lineWidth = 2;
-    paint.beginPath();
-    for (let x = 0; x < canvas.width; x++) {
-      const value = samples?.[Math.floor(x * samples.length / canvas.width)] ?? 128;
-      const y = value * canvas.height / 256;
-      if (x === 0) paint.moveTo(x, y);
-      else paint.lineTo(x, y);
-    }
-    paint.stroke();
-    if (!player.paused) frame = requestAnimationFrame(draw);
+    const progress = player.currentTime / player.duration || 0;
+    const accent = getComputedStyle(slot).getPropertyValue('--chapter-accent').trim();
+    const step = canvas.width / peaks.length;
+    peaks.forEach((peak, index) => {
+      paint.fillStyle = index < progress * peaks.length ? accent : '#757294';
+      paint.fillRect(index * step, canvas.height / 2 - peak, step - 2, peak * 2);
+    });
   }
-  player.addEventListener('play', async () => {
-    if (!analyser) {
-      audioContext ??= new AudioContext();
-      analyser = audioContext.createAnalyser();
-      analyser.fftSize = 1024;
-      samples = new Uint8Array(analyser.fftSize);
-      audioContext.createMediaElementSource(player).connect(analyser);
-      analyser.connect(audioContext.destination);
+  player.addEventListener('play', () => {
+    for (const other of document.querySelectorAll('audio')) {
+      if (other !== player) other.pause();
     }
-    await audioContext.resume();
-    cancelAnimationFrame(frame);
-    draw();
   });
+  player.addEventListener('timeupdate', draw);
   draw();
 }
