@@ -1,16 +1,3 @@
-/* Home palette sampled from the meadow, mist and pine shadows. */
-:root {
-  --paper: #0b1815;
-  --ink: #faf7e9;
-  --acid: #e0e99e;
-  --line: #dbe5cd42;
-  --muted: #c5d2bf;
-}
-body::before {
-  animation: none;
-  background: radial-gradient(ellipse at 75% 12%, #384937, transparent 70%), #142620;
-}
-.menu nav { background: #142620; }
 .work { border-top: none; }
 .discipline:is(:hover,:focus-visible) { background: #cfdfaa12; }
 .opening .explore:hover { color: var(--paper); }
