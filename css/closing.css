@@ -2,22 +2,15 @@
 .discipline:is(:hover,:focus-visible) { background: #cfdfaa12; }
 .opening .explore:hover { color: var(--paper); }
 .closing {
-  --bend: clamp(58px, 9vw, 156px);
   overflow: hidden;
-  padding-top: var(--bend);
-  background: linear-gradient(transparent var(--bend), var(--paper) var(--bend));
-  position: relative;
+  padding-top: clamp(32px, 5vw, 84px);
+  background: var(--paper);
+  --edge: radial-gradient(ellipse 56% var(--depth, 3vw) at 50% 0%, transparent calc(100% - 1px), black 100%);
+  -webkit-mask-image: var(--edge);
+  mask-image: var(--edge);
 }
-.closing::before {
-  content: "";
-  position: absolute;
-  inset: -1px 0 auto;
-  height: calc(var(--bend) + 2px);
-  background: radial-gradient(ellipse 53% 98% at 50% 0%, transparent 99%, var(--paper) 100%);
-  transform-origin: bottom;
-  transform: scaleY(var(--curve, .45));
-}
-.closing-inner { clip-path: inset(calc(-1 * var(--lift, 0px)) 0 0); transform: translateY(var(--lift, 0px)); }
+.closing-inner { transform: translate3d(0, var(--lift, 0px), 0); }
+.closing-mail a { padding-right: var(--drift, 0px); }
 .closing-head, .closing-mail { display: flex; align-items: center; justify-content: space-between; }
 .closing-head { padding-block: clamp(28px, 5vw, 80px) 2vw; }
 .closing-head h2 { margin: 0; color: var(--acid); }
