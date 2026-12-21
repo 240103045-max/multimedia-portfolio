@@ -18,7 +18,7 @@
 .closing-head, .closing-mail { display: flex; align-items: center; justify-content: space-between; }
 .closing-head { padding-block: clamp(28px, 5vw, 80px) 2vw; }
 .closing-head h2 { margin: 0; color: var(--acid); }
-.closing-head button {
+:is(.closing-head,.opening-base) button {
   background: transparent;
   color: var(--muted);
   border: 1px solid var(--line);
@@ -26,7 +26,7 @@
   border-radius: 40px;
   cursor: pointer;
 }
-.closing-head button:hover { color: var(--acid); border-color: currentColor; }
+:is(.closing-head,.opening-base) button:hover { color: var(--acid); border-color: currentColor; }
 .signature {
   display: flex;
   width: max-content;
@@ -39,10 +39,10 @@
 @keyframes signature-loop { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: no-preference) {
   .signature { animation: signature-loop 26s linear infinite paused; }
-  .closing.moving .signature { animation-play-state: running; }
+  .moving .signature { animation-play-state: running; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .signature { font-size: 11vw; margin: auto; }
+  .signature { font-size: 7.3vw; margin: auto; }
   .signature span + span, .signature i { display: none; }
 }
 .closing-mail { padding-block: clamp(44px, 6vw, 110px); }
@@ -68,3 +68,55 @@
 }
 .closing-mail a:hover span { transform: rotate(45deg); }
 .closing .footer a { white-space: nowrap; }
+
+body > .masthead { position: absolute; inset: 0 0 auto; }
+.opening {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(580px, 100svh);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 100px 0 3svh;
+  background: #202924;
+  --muted: var(--ink);
+}
+.opening img, .opening::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 67% 62%;
+  z-index: -2;
+}
+.opening::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(#100f21a6, #1713280a 32%, #11111c66 58%, #110f1be0);
+}
+.opening-info, .opening-base {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.opening-info { font-size: clamp(1rem, 2.1vw, 2.1rem); line-height: 1.15; letter-spacing: -.04em; }
+.opening-info p { margin: 0; text-shadow: 0 2px 12px #0009; }
+.opening .explore { margin: 0; font-size: 1rem; background: #15152482; letter-spacing: normal; }
+.opening .explore:hover { background: var(--acid); }
+.opening .signature { font-weight: 400; margin-block: 3svh 5svh; }
+.opening-base { font-size: clamp(.85rem, 1.3vw, 1.2rem); }
+.opening-base a:hover { text-decoration: underline; }
+.opening-base button { flex-shrink: 0; }
+@media(max-width: 620px) {
+  .opening-info { align-items: start; flex-direction: column; }
+  .opening img { object-position: 76% center; }
+  .opening .explore { font-size: .85rem; }
+  .opening-base button { padding-inline: 10px; }
+}
+@media(prefers-reduced-motion: no-preference) {
+  .opening img { animation: settle 1.8s cubic-bezier(.22,.61,.36,1) both; }
+  @keyframes settle { from { transform: scale(1.055); } }
+}
