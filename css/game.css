@@ -1,0 +1,18 @@
+.chapter--game { --chapter-accent: #ffd078; }
+.chapter--game .chapter-intro { padding-block: 36px 16px; margin-bottom: 24px; }
+.chapter--game .chapter-intro h1 { font-size: clamp(2.7rem, 10vw, 8rem); }
+.kitchen { max-width: min(1180px, 154svh); margin-inline: auto; }
+.playfield {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #181318 url(../assets/game/bauyrsaq.jpg) center / cover;
+  overflow: hidden;
+}
+.playfield:fullscreen { background: black; display: grid; place-items: center; }
+#game { width: 100%; height: 100%; touch-action: none; }
+.playfield:fullscreen #game { width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); }
+.kitchen button { border: none; padding: 14px 22px; border-radius: 40px; cursor: pointer; background: var(--chapter-accent); color: #221725; font: inherit; }
+.kitchen button:hover { background: var(--ink); }
+#launch { position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%); white-space: nowrap; font-weight: 600; box-shadow: 0 5px 24px #25130855; }
+.game-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+#keys, #keys + p { color: var(--muted); max-width: 75ch; line-height: 1.6; }

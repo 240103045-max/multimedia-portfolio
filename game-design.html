@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17142b">
+  <title>Game Design — Ayala</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/main.css?v=2">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" src="js/main.js?v=3"></script>
+  <link rel="stylesheet" href="css/game.css">
+  <script type="module" src="js/game.js"></script>
+</head>
+<body id="top" class="chapter chapter--game">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="index.html" aria-label="Ayala, home"><span aria-hidden="true">✳</span> AYALA<span class="period">.</span></a>
+    <span class="masthead-note">MULTIMEDIA PORTFOLIO<br>MMS102 / 2026</span>
+    <details class="menu">
+      <summary><span>Index</span><span class="menu-icon" aria-hidden="true"></span></summary>
+      <nav aria-label="Portfolio index">
+        <a href="image-editing.html">Image Editing <span aria-hidden="true">↗</span></a>
+        <a href="video-editing.html">Video Editing <span aria-hidden="true">↗</span></a>
+        <a href="audio-editing.html">Audio Editing <span aria-hidden="true">↗</span></a>
+        <a href="3d-graphics.html">3D Graphics <span aria-hidden="true">↗</span></a>
+        <a href="game-design.html" aria-current="page">Game Design <span aria-hidden="true">↗</span></a>
+      </nav>
+    </details>
+  </header>
+  <main id="content" class="wrap">
+    <header class="chapter-intro">
+      <a class="chapter-back mono" href="index.html#work">← ALL WORK</a>
+      <p class="mono">05 / GAME DESIGN · UNITY</p>
+      <h1>BAUYRSAQ<span>.</span></h1>
+      <p class="chapter-lede">Level 01 — Kitchen Escape</p>
+    </header>
+    <section class="kitchen" aria-label="Kitchen Escape">
+      <div class="playfield">
+        <canvas id="game" width="1280" height="720" tabindex="0" hidden aria-label="BAUYRSAQ kitchen level" aria-describedby="keys"></canvas>
+        <button id="launch">Play level ▶</button>
+      </div>
+      <div class="game-bar">
+        <span role="status">Find three hidden keys, unlock the window and escape.</span>
+        <button id="expand" hidden>Full screen ↗</button>
+      </div>
+    </section>
+    <p id="keys">Keyboard and mouse required. Click Start, then use WASD to move, drag to look around, Space to jump and E to interact. Press Esc to pause.</p>
+    <p>Ayala and team · Built in Unity with C# · Single-level web edition</p>
+    <nav class="chapter-nav" aria-label="Explore other work"><a href="3d-graphics.html">← 3D Graphics</a> <a href="index.html#work">All work ↗</a></nav>
+  </main>
+  <footer class="footer wrap mono"><span>AYALA / MMS102</span><a href="#top">BACK TO TOP ↑</a></footer>
+</body>
+</html>

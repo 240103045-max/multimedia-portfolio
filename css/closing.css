@@ -1,3 +1,19 @@
+/* Home palette sampled from the meadow, mist and pine shadows. */
+:root {
+  --paper: #0b1815;
+  --ink: #faf7e9;
+  --acid: #e0e99e;
+  --line: #dbe5cd42;
+  --muted: #c5d2bf;
+}
+body::before {
+  animation: none;
+  background: radial-gradient(ellipse at 75% 12%, #384937, transparent 70%), #142620;
+}
+.menu nav { background: #142620; }
+.work { border-top: none; }
+.discipline:is(:hover,:focus-visible) { background: #cfdfaa12; }
+.opening .explore:hover { color: var(--paper); }
 .closing {
   --bend: clamp(58px, 9vw, 156px);
   overflow: hidden;
@@ -78,7 +94,8 @@ body > .masthead { position: absolute; inset: 0 0 auto; }
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 100px 0 3svh;
+  padding: 100px 0 10svh;
+  clip-path: ellipse(var(--radius, 130%) 100% at 50% 0%);
   background: #202924;
   --muted: var(--ink);
 }
@@ -94,7 +111,7 @@ body > .masthead { position: absolute; inset: 0 0 auto; }
 .opening::after {
   content: "";
   z-index: -1;
-  background: linear-gradient(#100f21a6, #1713280a 32%, #11111c66 58%, #110f1be0);
+  background: linear-gradient(#081b17a6, #16241808 32%, #101e1660 58%, #081712de);
 }
 .opening-info, .opening-base {
   display: flex;
@@ -104,7 +121,7 @@ body > .masthead { position: absolute; inset: 0 0 auto; }
 }
 .opening-info { font-size: clamp(1rem, 2.1vw, 2.1rem); line-height: 1.15; letter-spacing: -.04em; }
 .opening-info p { margin: 0; text-shadow: 0 2px 12px #0009; }
-.opening .explore { margin: 0; font-size: 1rem; background: #15152482; letter-spacing: normal; }
+.opening .explore { margin: 0; font-size: 1rem; background: #0d211b99; letter-spacing: normal; }
 .opening .explore:hover { background: var(--acid); }
 .opening .signature { font-weight: 400; margin-block: 3svh 5svh; }
 .opening-base { font-size: clamp(.85rem, 1.3vw, 1.2rem); }
