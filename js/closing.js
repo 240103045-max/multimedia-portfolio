@@ -1,0 +1,48 @@
+const footer = document.querySelector('.closing');
+const button = footer.querySelector('button');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let paused = false;
+let visible = false;
+let frame = 0;
+
+function update() {
+  frame = 0;
+  const rect = footer.getBoundingClientRect();
+  const progress = Math.max(0, Math.min(1, (innerHeight - rect.top) / Math.min(innerHeight, rect.height)));
+  const remaining = (1 - progress) ** 2;
+  footer.style.setProperty('--curve', .24 + .76 * remaining);
+  footer.style.setProperty('--lift', -Math.min(125, rect.height * .19) * remaining + 'px');
+}
+
+function schedule() {
+  if (!frame) frame = requestAnimationFrame(update);
+}
+
+function sync() {
+  button.hidden = reduced.matches;
+  const active = visible && !paused && !reduced.matches;
+  footer.classList.toggle('moving', active);
+  if (active) {
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    schedule();
+  } else {
+    window.removeEventListener('scroll', schedule);
+    window.removeEventListener('resize', schedule);
+    cancelAnimationFrame(frame);
+    frame = 0;
+    footer.style.removeProperty('--lift');
+    footer.style.removeProperty('--curve');
+  }
+}
+
+button.addEventListener('click', () => {
+  paused = !paused;
+  button.textContent = paused ? 'Resume motion' : 'Pause motion';
+  sync();
+});
+reduced.addEventListener('change', sync);
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  sync();
+}, { rootMargin: '80px' }).observe(footer);

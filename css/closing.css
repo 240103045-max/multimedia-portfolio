@@ -1,0 +1,70 @@
+.closing {
+  --bend: clamp(58px, 9vw, 156px);
+  overflow: hidden;
+  padding-top: var(--bend);
+  background: linear-gradient(transparent var(--bend), var(--paper) var(--bend));
+  position: relative;
+}
+.closing::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: calc(var(--bend) + 2px);
+  background: radial-gradient(ellipse 53% 98% at 50% 0%, transparent 99%, var(--paper) 100%);
+  transform-origin: bottom;
+  transform: scaleY(var(--curve, .45));
+}
+.closing-inner { clip-path: inset(calc(-1 * var(--lift, 0px)) 0 0); transform: translateY(var(--lift, 0px)); }
+.closing-head, .closing-mail { display: flex; align-items: center; justify-content: space-between; }
+.closing-head { padding-block: clamp(28px, 5vw, 80px) 2vw; }
+.closing-head h2 { margin: 0; color: var(--acid); }
+.closing-head button {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 12px 18px;
+  border-radius: 40px;
+  cursor: pointer;
+}
+.closing-head button:hover { color: var(--acid); border-color: currentColor; }
+.signature {
+  display: flex;
+  width: max-content;
+  font-size: max(88px, 16vw);
+  line-height: 1.2;
+  letter-spacing: -.075em;
+  white-space: nowrap;
+}
+.signature i { color: var(--acid); font-style: normal; margin: 0 .25em 0 .08em; }
+@keyframes signature-loop { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .signature { animation: signature-loop 26s linear infinite paused; }
+  .closing.moving .signature { animation-play-state: running; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signature { font-size: 11vw; margin: auto; }
+  .signature span + span, .signature i { display: none; }
+}
+.closing-mail { padding-block: clamp(44px, 6vw, 110px); }
+.closing-mail a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: clamp(15px, 4.5vw, 76px);
+  letter-spacing: -.05em;
+  border-top: 1px solid var(--line);
+}
+.closing-mail span {
+  display: grid;
+  place-items: center;
+  width: clamp(54px, 10vw, 156px);
+  aspect-ratio: 1;
+  margin: -0.5em 4% 0 0;
+  border-radius: 50%;
+  background: var(--acid);
+  color: var(--paper);
+  transition: transform .4s ease;
+}
+.closing-mail a:hover span { transform: rotate(45deg); }
+.closing .footer a { white-space: nowrap; }

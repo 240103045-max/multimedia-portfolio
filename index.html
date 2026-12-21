@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="css/responsive.css">
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script type="module" src="js/main.js?v=9"></script>
+  <link rel="stylesheet" href="css/closing.css">
+  <script type="module" src="js/closing.js"></script>
   <style>
     body::before {
       animation: none;
@@ -134,11 +136,21 @@
         </ul>
       </div>
     </section>
-    <section class="home-contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact Me<span>.</span></h2>
-      <p><a href="mailto:ayalabatyrhan@gmail.com">ayalabatyrhan@gmail.com ↗</a></p>
-    </section>
   </main>
-  <footer class="footer wrap mono"><span>AYALA · MULTIMEDIA PORTFOLIO / 2026</span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="closing" id="contact">
+    <div class="closing-inner">
+      <div class="wrap closing-head">
+        <h2 class="mono">CONTACT ME</h2>
+        <button type="button" class="mono" hidden>Pause motion</button>
+      </div>
+      <div class="signature" aria-hidden="true">
+        <span>Ayala Koishybay <i>✳</i></span><span>Ayala Koishybay <i>✳</i></span>
+      </div>
+      <div class="wrap closing-mail">
+        <a href="mailto:ayalabatyrhan@gmail.com">ayalabatyrhan@gmail.com <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer wrap mono"><span>AYALA · MULTIMEDIA PORTFOLIO / 2026</span><a href="#top">BACK TO TOP ↑</a></div>
+    </div>
+  </footer>
 </body>
 </html>
